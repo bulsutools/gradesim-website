@@ -1,7 +1,7 @@
 // Parsers for everything a student can bring in: the extension's JSON backup,
 // a planner plan file, the extension bridge reply, and manual edits. All pure.
 
-import { UPLB_PROGRAMS } from './curriculum.ts';
+import { ALL_PROGRAMS } from './curriculum.ts';
 import { manualTermKey, valueId, type AmisGradeValue, type GradesData, type SemNo } from './grades.ts';
 import { checkPlan, type PlanFile, type PlannerInput, type PlannerOptions } from './planner.ts';
 
@@ -36,7 +36,7 @@ export function parseBackup(obj: unknown): GradesPatch | string {
 	if (!isObj(obj) || obj.source !== 'elbi-gradesim') return "That file isn't a GradeSim backup, so nothing changed. Pick a file from Save backup, or a plan from Save plan.";
 	if (!isGradesData(obj.gradesData)) return 'That backup has no grades in it yet. Open ALAB SMS with the extension installed, then save a new backup.';
 	const patch: GradesPatch = { gradesData: obj.gradesData };
-	if (typeof obj.selectedProgram === 'string' && UPLB_PROGRAMS[obj.selectedProgram]) patch.selectedProgram = obj.selectedProgram;
+	if (typeof obj.selectedProgram === 'string' && ALL_PROGRAMS[obj.selectedProgram]) patch.selectedProgram = obj.selectedProgram;
 	if (Array.isArray(obj.excludedCourses)) patch.excludedCourses = obj.excludedCourses.map(String);
 	if (isObj(obj.substitutions) && Object.values(obj.substitutions).every((v) => typeof v === 'string')) {
 		patch.substitutions = obj.substitutions as Record<string, string>;

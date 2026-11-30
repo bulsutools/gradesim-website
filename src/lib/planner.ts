@@ -8,7 +8,7 @@ import {
 	isNonGwaCourseCode,
 	resolveSpecialization,
 	resolveTrack,
-	UPLB_PROGRAMS,
+	ALL_PROGRAMS,
 	type Program
 } from './curriculum.ts';
 import { ayOfAbs, gradeText, termKeyToAbs, type GradesData } from './grades.ts';
@@ -156,7 +156,7 @@ export function modelFor(
 	chosenSpecialization: string | null = null,
 	fixes: ChecklistFix[] = []
 ): Model | null {
-	const program = UPLB_PROGRAMS[code];
+	const program = ALL_PROGRAMS[code];
 	if (!program || !program.majorCourses) return null;
 	const track = resolveTrack(program, chosenTrack);
 	const specialization = resolveSpecialization(program, chosenSpecialization);
@@ -753,7 +753,7 @@ export function checkPlan(p: unknown): string {
 	const all = (o: unknown, ok: (x: unknown) => boolean) => isObj(o) && Object.values(o).every(ok);
 	if (!isObj(p) || p.source !== 'elbi-gradesim-plan') return "That file isn't a GradeSim course plan. Pick a file made with Save plan.";
 	if (p.version !== 1) return 'A newer GradeSim saved that plan. Reload this page, then load it again.';
-	const prog = UPLB_PROGRAMS[String(p.program)];
+	const prog = ALL_PROGRAMS[String(p.program)];
 	if (!prog || !prog.majorCourses) return "That plan is for a program GradeSim doesn't have yet, so nothing changed.";
 	const o = p.plannerOptions;
 	const w = p.whatif;

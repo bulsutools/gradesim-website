@@ -6,7 +6,7 @@
 	import { parseImport } from '#lib/importers.ts';
 	import { packLink } from '#lib/link.ts';
 	import { UPLB_CATALOG } from '#lib/catalog.ts';
-	import { getProgramDataQuality, isNonGwaCourseCode, UPLB_PROGRAMS } from '#lib/curriculum.ts';
+	import { ALL_PROGRAMS, getProgramDataQuality, isNonGwaCourseCode } from '#lib/curriculum.ts';
 	import {
 		absLabel,
 		buildColumns,
@@ -338,7 +338,7 @@
 			return;
 		}
 		if (r.plan.program !== app.s.selectedProgram) {
-			const name = UPLB_PROGRAMS[r.plan.program].name;
+			const name = ALL_PROGRAMS[r.plan.program]?.name || r.plan.program;
 			if (!confirm(`This plan is for ${name}. Switch to ${name} and load it? Your current marks and moves are replaced.`)) return;
 		}
 		app.applyPlan(r.plan);
