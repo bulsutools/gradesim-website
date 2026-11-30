@@ -36,6 +36,8 @@ export interface Program {
 	name: string;
 	college: string;
 	collegeName: string;
+	/** BulSU campus the program sits on; absent means the main campus. */
+	campus?: string;
 	available: boolean;
 	totalUnitsRequired?: number;
 	geCoursesRequired?: number;
@@ -58,6 +60,12 @@ export const BULSU_PROGRAMS = bulsuProgramsJson as unknown as Record<string, Pro
  */
 export const PROGRAMS: Record<string, Program> = { ...BULSU_PROGRAMS };
 
+/**
+ * Every program code the app knows: the BulSU catalog plus the UPLB set kept
+ * for old plan files and tests. BulSU codes win on a collision.
+ */
+export const ALL_PROGRAMS: Record<string, Program> = { ...UPLB_PROGRAMS, ...PROGRAMS };
+
 /** Stands in when no program is picked, so the UI can say "no checklist yet". */
 export const PLACEHOLDER_PROGRAM: Program = {
 	code: '',
@@ -71,8 +79,8 @@ export const PLACEHOLDER_PROGRAM: Program = {
 export const DEFAULT_PROGRAM = '';
 
 export const COLLEGES: Record<string, string> = {
-	// BulSU colleges. UPLB codes stay so old plan files still resolve names.
-	COE: 'College of Engineering',
+	// UPLB colleges, kept so old plan files still resolve names. No BulSU code
+	// below collides with a different UPLB college name.
 	CAS: 'College of Arts and Sciences',
 	CAFS: 'College of Agriculture and Food Science',
 	CDC: 'College of Development Communication',
@@ -80,8 +88,33 @@ export const COLLEGES: Record<string, string> = {
 	CEM: 'College of Economics and Management',
 	CFNR: 'College of Forestry and Natural Resources',
 	CHE: 'College of Human Ecology',
-	CVM: 'College of Veterinary Medicine'
+	CVM: 'College of Veterinary Medicine',
+	// BulSU main-campus colleges, in picker order.
+	CAFA: 'College of Architecture and Fine Arts',
+	CAL: 'College of Arts and Letters',
+	CBEA: 'College of Business Education and Accountancy',
+	CCJE: 'College of Criminal Justice Education',
+	CHTM: 'College of Hospitality and Tourism Management',
+	CICT: 'College of Information and Communications Technology',
+	CIT: 'College of Industrial Technology',
+	CLAW: 'College of Law',
+	CN: 'College of Nursing',
+	COE: 'College of Engineering',
+	CPTED: 'College of Professional Teacher Education',
+	CS: 'College of Science',
+	CSER: 'College of Sports, Exercise and Recreation',
+	CSSP: 'College of Social Sciences and Philosophy',
+	GS: 'Graduate School',
+	// BulSU external campuses, after every main college so pickers list main first.
+	BUSTOS: 'Bustos Campus',
+	MEN: 'Meneses Campus',
+	SAR: 'Sarmiento Campus',
+	HAG: 'Hagonoy Campus',
+	SRR: 'San Rafael Campus'
 };
+
+/** College codes that are BulSU external campuses, not real colleges. */
+export const BULSU_CAMPUS_CODES = new Set(['BUSTOS', 'MEN', 'SAR', 'HAG', 'SRR']);
 
 /** Programs grouped by college, names sorted, for the program picker. Programs with available false show as coming soon. */
 export function programsByCollege(): { college: string; name: string; programs: Program[] }[] {
@@ -380,7 +413,7 @@ export function countCompletedGE(completedCourses: Done[]): number {
  * checklist or the catalog. Under 30% means the plan mostly ignores course order.
  */
 export function getProgramDataQuality(programCode: string, catalog: Record<string, CatalogEntry> = UPLB_CATALOG) {
-	const program = UPLB_PROGRAMS[programCode];
+	const program = ALL_PROGRAMS[programCode];
 	if (!program) return { confident: false, prereqShare: 0, reasons: ["This program isn't in GradeSim yet."] };
 	const named = (program.majorCourses || []).filter((c) => !c.genericRequirement);
 	const withPrereqs = named.filter((c) => {

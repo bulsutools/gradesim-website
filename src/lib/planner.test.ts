@@ -74,7 +74,10 @@ test('what-if fail on a planned course adds a hypothetical attempt and a retake'
 });
 
 test('every program builds a plan without throwing', () => {
-	for (const code of ['BSCS', 'BSBIO', 'BSCE', 'DVM', 'BACOMM', 'ASDC']) {
+	// BSEE stands in for BSCE: until the BulSU catalog renames its Computer
+	// Engineering code to BSCpE, BSCE resolves to the BulSU program, which has
+	// no PHYS 71.
+	for (const code of ['BSCS', 'BSBIO', 'BSEE', 'DVM', 'BACOMM', 'ASDC']) {
 		const m = modelFor(code)!;
 		const v = compute(m, { ...input(), gradesData: null, plannerOptions: DEFAULT_PLANNER_OPTIONS }, now);
 		expect(buildColumns(v).list.length).toBeGreaterThan(0);
@@ -181,7 +184,7 @@ test('the sem that has started is Now, and a course marked as taken now sits in 
 });
 
 test('a delayed plan says when midyear classes would move graduation earlier', () => {
-	const m = modelFor('BSCE')!;
+	const m = modelFor('BSEE')!;
 	const plan = (over: Partial<PlannerInput> = {}) => compute(m, { ...input(), gradesData: null, whatif: { code: 'PHYS 71', mode: 'fail' }, ...over }, now);
 	expect(midyearHint(plan(), now)).toMatch(/^With midyear classes, you'd graduate .+, which is earlier\.$/);
 	expect(midyearHint(plan({ plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, midyear: true } }), now)).toBe('');
