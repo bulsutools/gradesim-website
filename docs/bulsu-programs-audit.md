@@ -1,10 +1,10 @@
 # BulSU Program Catalog — Audit
 
-Data source: `src/lib/data/programs-bulsu.json`. Every entry except `BSCE` is
+Data source: `src/lib/data/programs-bulsu.json`. Every entry except `BSCpE` is
 `available: false` with empty `majorCourses`/`requiredCodes` — curricula not yet
 extracted. Names are verbatim from the provided program list.
 
-**Entry count: 140** (1 available: BSCE; 78 main campus; 61 across 5 external
+**Entry count: 140** (1 available: BSCpE; 78 main campus; 61 across 5 external
 campuses).
 
 ## Main Campus
@@ -44,7 +44,7 @@ campuses).
 | BALL | CLAW — College of Law | Bachelor of Laws | false |
 | JD | CLAW | Juris Doctor | false |
 | BSN | CN — College of Nursing | BS Nursing | false |
-| BSCE | COE — College of Engineering | BS Computer Engineering | true |
+| BSCpE | COE — College of Engineering | BS Computer Engineering | true |
 | BS-CIVIL | COE | BS Civil | false |
 | BS-ELEC | COE | BS Electrical | false |
 | BS-ELECTRONICS | COE | BS Electronics | false |
@@ -171,7 +171,7 @@ campuses).
 - **Engineering programs**: source "BS Civil/BS Electrical/..." under COE
   expanded as `BS-CIVIL`, `BS-ELEC`, `BS-ELECTRONICS`, `BS-INDUSTRIAL`,
   `BS-MFG`, `BS-MECHANICAL`, `BS-MECHATRONICS`. "BS Computer" under COE is the
-  existing `BSCE` entry — not duplicated. External-campus engineering degrees
+  existing `BSCpE` entry — not duplicated. External-campus engineering degrees
   use `BSCE`/`BSIE` slugs (`BUSTOS-BSCE`, `MEN-BSCE`, `BUSTOS-BSIE`) to avoid
   colliding with main-campus civil/industrial slugs.
 - **BIT spec disambiguation**: "Electronics & Communication Technology" →
@@ -197,14 +197,14 @@ campuses).
 - **BTE variants**: "BTE Major X" → `BTE-HOMEEC`, `BTE-IA`, `BTE-ICT`;
   external "BTE Home Economics"/"BTE Industrial Arts" drop the "Major"
   suffix in source but map to the same suffix codes.
-- **BSCS vs BSCE naming**: existing `BSCE` name is "BS Computer Engineering" —
-  consistent with external "BS Computer Engineering" entries coded
-  `BS-CIVIL`-style as `BUSTOS-BSCE`, `MEN-BSCE`. Note: I reused
-  `BS-CIVIL`/`BS-INDUSTRIAL` slugs for "Computer Engineering"/"Industrial
-  Engineering" on external campuses — **this is a collision risk**: the main
-  campus `BS-CIVIL` means Civil Engineering, not Computer Engineering. Review:
-  external "BS Computer Engineering" should likely be `*-BSCE`-style or a
-  distinct slug. See follow-up note below.
+- **BSCpE naming**: "BS Computer Engineering" under COE is keyed `BSCpE`
+  (official BulSU program code, mixed case); earlier draft used `BSCE`, which
+  collides semantically with UPLB's `BSCE` = BS Civil Engineering. External
+  "BS Computer Engineering"/"BS Industrial Engineering" use `BSCE`/`BSIE`
+  suffix slugs (`BUSTOS-BSCE`, `MEN-BSCE`, `BUSTOS-BSIE`) — intentionally
+  NOT `BSCpE`-prefixed since they are distinct campus offerings and the
+  main-campus `BSCpE` already occupies that code. `curriculumCode` field
+  skipped: `Program` interface has no such field.
 - **Law**: "Bachelor of Laws" → `BALL`; "Juris Doctor" → `JD`.
 - **Graduate School**: doctorates `EDD`, `PHD`, `DPADM`; master's `MBA`,
   `MPE`, `MPA`, `MAED`, `MOE`, `MITM`, `MIT`, `MME`; MS specializations
@@ -231,3 +231,7 @@ campuses).
    campuses (Bustos lists both `BIT Electronics` and `BIT Electrical`; Meneses
    lists "BIT Electronics Technology"; Sarmiento/Hagonoy list "BIT Electronics"/"BIT
    Computer Technology" variants).
+4. UPLB key collision (informational only — `PROGRAMS` map contains only
+   BulSU entries, so no runtime collision): `BS-BIO` normalizes to UPLB's
+   `BSBIO` if compared case/punctuation-insensitively. No exact-match
+   duplicates between the two catalogs.

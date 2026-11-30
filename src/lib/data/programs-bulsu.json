@@ -1,9 +1,10 @@
 {
- "BSCE": {
-  "code": "BSCE",
+ "BSCpE": {
+  "code": "BSCpE",
   "name": "BS Computer Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
+  "campus": "main",
   "available": true,
   "totalUnitsRequired": 164,
   "geCoursesRequired": 0,
