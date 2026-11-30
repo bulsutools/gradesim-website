@@ -3,6 +3,7 @@
 // here every helper takes the program explicitly.
 
 import { UPLB_CATALOG } from './catalog.ts';
+import bulsuProgramsJson from './data/programs-bulsu.json';
 import programsJson from './data/programs.json';
 import type { CatalogEntry, ChecklistCourse } from './scheduler.ts';
 
@@ -48,13 +49,14 @@ export interface Program {
 }
 
 export const UPLB_PROGRAMS = programsJson as unknown as Record<string, Program>;
+export const BULSU_PROGRAMS = bulsuProgramsJson as unknown as Record<string, Program>;
 
 /**
- * Programs the app offers. BulSU curricula aren't in GradeSim yet, so this is
- * empty: the picker shows nothing and the planner says it has no checklist.
- * UPLB_PROGRAMS stays for the test suite and the planner's plan-file checks.
+ * Programs the app offers. BulSU curricula come from ALAB SMS program data
+ * (see data/programs-bulsu.json); UPLB_PROGRAMS stays for the test suite and
+ * the planner's plan-file checks.
  */
-export const PROGRAMS: Record<string, Program> = {};
+export const PROGRAMS: Record<string, Program> = { ...BULSU_PROGRAMS };
 
 /** Stands in when no program is picked, so the UI can say "no checklist yet". */
 export const PLACEHOLDER_PROGRAM: Program = {
@@ -69,6 +71,8 @@ export const PLACEHOLDER_PROGRAM: Program = {
 export const DEFAULT_PROGRAM = '';
 
 export const COLLEGES: Record<string, string> = {
+	// BulSU colleges. UPLB codes stay so old plan files still resolve names.
+	COE: 'College of Engineering',
 	CAS: 'College of Arts and Sciences',
 	CAFS: 'College of Agriculture and Food Science',
 	CDC: 'College of Development Communication',
@@ -121,8 +125,10 @@ export function normalizeCourseCode(code: unknown): string {
 
 export function isNonGwaCourseCode(courseCode: string): boolean {
 	const code = normalizeCourseCode(courseCode);
-	// Word boundary so PEd and similar majors aren't caught by PE.
-	return NON_GWA_PREFIXES.some((prefix) => new RegExp(`^${prefix}\\b`).test(code));
+	// BulSU writes PE/NSTP codes both ways ("PE 10", "PE13"); the lookahead
+	// catches a digit or dash right after the prefix, \b alone misses "PE13".
+	// PEd and similar majors aren't caught: E isn't followed by space/digit/dash.
+	return NON_GWA_PREFIXES.some((prefix) => new RegExp(`^${prefix}(?=$|[\\s\\d-])`).test(code));
 }
 
 export function isGECourse(courseCode: string, courseTitle?: string): boolean {

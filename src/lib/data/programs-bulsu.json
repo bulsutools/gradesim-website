@@ -1,0 +1,975 @@
+{
+ "BSCE": {
+  "code": "BSCE",
+  "name": "BS Computer Engineering",
+  "college": "COE",
+  "collegeName": "College of Engineering",
+  "available": true,
+  "totalUnitsRequired": 164,
+  "geCoursesRequired": 0,
+  "hkCoursesRequired": 0,
+  "nstpCoursesRequired": 0,
+  "tracks": null,
+  "defaultTrack": null,
+  "majorCourses": [
+   {
+    "code": "MMW 101",
+    "title": "Mathematics in the Modern World",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "UTS 101",
+    "title": "Understanding the Self",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "PAL 101",
+    "title": "Panitikan at Lipunan",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "COE 100",
+    "title": "Mathematics for Engineers",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "COE 101",
+    "title": "Introduction to Engineering",
+    "units": 1,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "COE 103",
+    "title": "Chemistry for Engineers - Lecture",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "COE 103L",
+    "title": "Chemistry for Engineers - Laboratory",
+    "units": 1,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "PE 10",
+    "title": "PATHFit 1",
+    "units": 2,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "NSTP 10",
+    "title": "National Service Training Program 1",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "ETH 101",
+    "title": "Ethics",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "PCM 101",
+    "title": "Purposive Communication",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "COE 102",
+    "title": "Calculus 1",
+    "units": 3,
+    "year": 1,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "COE 104",
+    "title": "Calculus 2",
+    "units": 3,
+    "year": 1,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "COE 105",
+    "title": "Physics for Engineers - Lecture",
+    "units": 3,
+    "year": 1,
+    "sem": "2",
+    "prereqs": [
+     "COE 102"
+    ]
+   },
+   {
+    "code": "COE 105L",
+    "title": "Physics for Engineers - Laboratory",
+    "units": 1,
+    "year": 1,
+    "sem": "2",
+    "prereqs": [
+     "COE 102"
+    ]
+   },
+   {
+    "code": "CPE 103",
+    "title": "Computer Engineering as a Discipline",
+    "units": 1,
+    "year": 1,
+    "sem": "2",
+    "prereqs": [
+     "COE 101"
+    ]
+   },
+   {
+    "code": "CPE 104L",
+    "title": "Programming Logic and Design",
+    "units": 2,
+    "year": 1,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "PE 11",
+    "title": "PATHFit 2",
+    "units": 2,
+    "year": 1,
+    "sem": "2",
+    "prereqs": [
+     "PE 10"
+    ]
+   },
+   {
+    "code": "NSTP 11",
+    "title": "National Service Training Program 2",
+    "units": 3,
+    "year": 1,
+    "sem": "2",
+    "prereqs": [
+     "NSTP 10"
+    ]
+   },
+   {
+    "code": "AE 101",
+    "title": "Academic English",
+    "units": 3,
+    "year": 1,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 105L",
+    "title": "Computer Hardware Fundamentals",
+    "units": 1,
+    "year": 1,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "RPH-101",
+    "title": "Readings in the Philippine History",
+    "units": 3,
+    "year": 1,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "STS 101",
+    "title": "Science, Technology and Society",
+    "units": 3,
+    "year": 1,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "TCW 101",
+    "title": "The Contemporary World",
+    "units": 3,
+    "year": 2,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "AAP 101",
+    "title": "Art Appreciation",
+    "units": 3,
+    "year": 2,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "COE 201",
+    "title": "Differential Equation",
+    "units": 3,
+    "year": 2,
+    "sem": "1",
+    "prereqs": [
+     "COE 104"
+    ]
+   },
+   {
+    "code": "COE 202",
+    "title": "Engineering Data Analysis",
+    "units": 3,
+    "year": 2,
+    "sem": "1",
+    "prereqs": [
+     "COE 102"
+    ]
+   },
+   {
+    "code": "CPE 201",
+    "title": "Discrete Math",
+    "units": 3,
+    "year": 2,
+    "sem": "1",
+    "prereqs": [
+     "COE 100",
+     "COE 102"
+    ]
+   },
+   {
+    "code": "CPE 202L",
+    "title": "Object Oriented Programming",
+    "units": 2,
+    "year": 2,
+    "sem": "1",
+    "prereqs": [
+     "CPE 104L",
+     "CPE 105L"
+    ]
+   },
+   {
+    "code": "CPE 203",
+    "title": "Fundamentals of Electrical Circuits",
+    "units": 3,
+    "year": 2,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 203L",
+    "title": "Fundamentals of Electrical Circuits Lab",
+    "units": 1,
+    "year": 2,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 204L",
+    "title": "Computer Aided Drafting",
+    "units": 1,
+    "year": 2,
+    "sem": "1",
+    "prereqs": [
+     "COE 103",
+     "COE 103L",
+     "COE 104",
+     "CPE 104L",
+     "CPE 105L"
+    ]
+   },
+   {
+    "code": "PE 12",
+    "title": "PATHFit 3",
+    "units": 2,
+    "year": 2,
+    "sem": "1",
+    "prereqs": [
+     "PE 11"
+    ]
+   },
+   {
+    "code": "SSP 101D*",
+    "title": "The Entrepreneurial Mind",
+    "units": 3,
+    "year": 2,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 205",
+    "title": "Numerical Methods",
+    "units": 3,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "COE 201"
+    ]
+   },
+   {
+    "code": "CPE 206L",
+    "title": "Data Structure and Algorithm",
+    "units": 2,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "CPE 202L"
+    ]
+   },
+   {
+    "code": "CPE 207",
+    "title": "Fundamentals of Electronic Circuits",
+    "units": 3,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "CPE 203",
+     "CPE 203L"
+    ]
+   },
+   {
+    "code": "CPE 207L",
+    "title": "Fundamentals of Electronic Circuits Lab",
+    "units": 1,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "CPE 203",
+     "CPE 203L"
+    ]
+   },
+   {
+    "code": "CPE 208",
+    "title": "Engineering Economics",
+    "units": 3,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "COE 201",
+     "COE 202",
+     "CPE 201",
+     "CPE 202L",
+     "CPE 203",
+     "CPE 203L",
+     "CPE 204L"
+    ]
+   },
+   {
+    "code": "CPE 209",
+    "title": "Database Management System",
+    "units": 2,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "CPE 104L"
+    ]
+   },
+   {
+    "code": "CPE 209L",
+    "title": "Database Management System Lab",
+    "units": 1,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "CPE 104L"
+    ]
+   },
+   {
+    "code": "CPE 210*",
+    "title": "Environmental Science and Engineering",
+    "units": 3,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "COE 103",
+     "COE 103L",
+     "COE 201",
+     "COE 202",
+     "CPE 201",
+     "CPE 202L",
+     "CPE 203",
+     "CPE 203L",
+     "CPE 204L"
+    ]
+   },
+   {
+    "code": "PE 13",
+    "title": "PATHFit 4",
+    "units": 2,
+    "year": 2,
+    "sem": "2",
+    "prereqs": [
+     "PE 12"
+    ]
+   },
+   {
+    "code": "RLW 101",
+    "title": "Life and Works of Rizal",
+    "units": 3,
+    "year": 3,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 301",
+    "title": "Logic Circuits and Design",
+    "units": 3,
+    "year": 3,
+    "sem": "1",
+    "prereqs": [
+     "CPE 207",
+     "CPE 207L"
+    ]
+   },
+   {
+    "code": "CPE 301L",
+    "title": "Logic Circuits and Design Lab",
+    "units": 1,
+    "year": 3,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 302",
+    "title": "Operating Systems",
+    "units": 3,
+    "year": 3,
+    "sem": "1",
+    "prereqs": [
+     "CPE 206L"
+    ]
+   },
+   {
+    "code": "CPE 303",
+    "title": "Data and Digital Communications",
+    "units": 3,
+    "year": 3,
+    "sem": "1",
+    "prereqs": [
+     "CPE 207",
+     "CPE 207L"
+    ]
+   },
+   {
+    "code": "CPE 304",
+    "title": "Software Design",
+    "units": 3,
+    "year": 3,
+    "sem": "1",
+    "prereqs": [
+     "CPE 206L"
+    ]
+   },
+   {
+    "code": "CPE 304L",
+    "title": "Software Design Lab",
+    "units": 1,
+    "year": 3,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 305",
+    "title": "Feedback and Control Systems",
+    "units": 3,
+    "year": 3,
+    "sem": "1",
+    "prereqs": [
+     "CPE 203",
+     "CPE 203L",
+     "CPE 205"
+    ]
+   },
+   {
+    "code": "CPE 306",
+    "title": "Fundamentals of Mixed Signals and Sensors",
+    "units": 3,
+    "year": 3,
+    "sem": "1",
+    "prereqs": [
+     "CPE 207",
+     "CPE 207L"
+    ]
+   },
+   {
+    "code": "CPE 302L",
+    "title": "Operating Systems Lab",
+    "units": 1,
+    "year": 3,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 307",
+    "title": "Basic Occupational Health and Safety",
+    "units": 3,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 204L",
+     "CPE 208",
+     "CPE 209",
+     "CPE 209L",
+     "CPE 210*",
+     "CPE 301",
+     "CPE 301L",
+     "CPE 302",
+     "CPE 302L",
+     "CPE 303",
+     "CPE 304",
+     "CPE 304L",
+     "CPE 305",
+     "CPE 306"
+    ]
+   },
+   {
+    "code": "CPE 308",
+    "title": "Computer Networks and Security",
+    "units": 3,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 303"
+    ]
+   },
+   {
+    "code": "CPE 308L",
+    "title": "Computer Networks and Security Lab",
+    "units": 1,
+    "year": 3,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 309",
+    "title": "Microprocessors",
+    "units": 3,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 301",
+     "CPE 301L"
+    ]
+   },
+   {
+    "code": "CPE 309L",
+    "title": "Microprocessors Lab",
+    "units": 1,
+    "year": 3,
+    "sem": "2",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 310",
+    "title": "Methods of Research",
+    "units": 2,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "COE 202",
+     "CPE 301",
+     "CPE 301L",
+     "PCM 101"
+    ]
+   },
+   {
+    "code": "CPE 311L",
+    "title": "Introduction to HDL",
+    "units": 1,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 104L",
+     "CPE 207",
+     "CPE 207L"
+    ]
+   },
+   {
+    "code": "CPE 313L",
+    "title": "Computer Engineering Drafting and Design",
+    "units": 1,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 207",
+     "CPE 207L"
+    ]
+   },
+   {
+    "code": "CPE 314",
+    "title": "CpE laws and Professional Practice",
+    "units": 2,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 204L",
+     "CPE 208",
+     "CPE 209",
+     "CPE 209L",
+     "CPE 210*",
+     "CPE 301",
+     "CPE 301L",
+     "CPE 302",
+     "CPE 302L",
+     "CPE 303",
+     "CPE 304",
+     "CPE 304L",
+     "CPE 305",
+     "CPE 306"
+    ]
+   },
+   {
+    "code": "CPE 312L",
+    "title": "Elective 1",
+    "units": 1,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 204L",
+     "CPE 208",
+     "CPE 209",
+     "CPE 209L",
+     "CPE 210*",
+     "CPE 301",
+     "CPE 301L",
+     "CPE 302",
+     "CPE 302L",
+     "CPE 303",
+     "CPE 304",
+     "CPE 304L",
+     "CPE 305",
+     "CPE 306"
+    ]
+   },
+   {
+    "code": "CPE 316",
+    "title": "Project Management",
+    "units": 3,
+    "year": 3,
+    "sem": "2",
+    "prereqs": [
+     "CPE 304",
+     "CPE 304L"
+    ]
+   },
+   {
+    "code": "OJT CPE",
+    "title": "Midyear On-the-Job Training (250 hours)",
+    "units": 5,
+    "year": 3,
+    "sem": "midyear",
+    "prereqs": [
+     "CPE 208",
+     "CPE 209",
+     "CPE 209L",
+     "CPE 210*",
+     "CPE 307",
+     "CPE 308",
+     "CPE 308L",
+     "CPE 309",
+     "CPE 309L",
+     "CPE 310",
+     "CPE 311L",
+     "CPE 312L",
+     "CPE 313L",
+     "CPE 314",
+     "CPE 316"
+    ]
+   },
+   {
+    "code": "CPE 401",
+    "title": "Embedded Systems",
+    "units": 3,
+    "year": 4,
+    "sem": "1",
+    "prereqs": [
+     "CPE 309",
+     "CPE 309L"
+    ]
+   },
+   {
+    "code": "CPE 401L",
+    "title": "Embedded Systems Lab",
+    "units": 1,
+    "year": 4,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 402",
+    "title": "Computer Architecture and Organization",
+    "units": 3,
+    "year": 4,
+    "sem": "1",
+    "prereqs": [
+     "CPE 309",
+     "CPE 309L"
+    ]
+   },
+   {
+    "code": "CPE 402L",
+    "title": "Computer Architecture and Organization Lab",
+    "units": 1,
+    "year": 4,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 404D",
+    "title": "CpE Practice and Design 1",
+    "units": 1,
+    "year": 4,
+    "sem": "1",
+    "prereqs": [
+     "CPE 309",
+     "CPE 309L",
+     "CPE 310",
+     "CPE 316"
+    ]
+   },
+   {
+    "code": "CPE 405",
+    "title": "Digital Signal Processing",
+    "units": 3,
+    "year": 4,
+    "sem": "1",
+    "prereqs": [
+     "CPE 305"
+    ]
+   },
+   {
+    "code": "CPE 405L",
+    "title": "Digital Signal Processing Lab",
+    "units": 1,
+    "year": 4,
+    "sem": "1",
+    "prereqs": []
+   },
+   {
+    "code": "CPE 410",
+    "title": "Technopreneurship 101",
+    "units": 3,
+    "year": 4,
+    "sem": "1",
+    "prereqs": [
+     "CPE 208",
+     "CPE 209",
+     "CPE 209L",
+     "CPE 210*",
+     "CPE 307",
+     "CPE 308",
+     "CPE 308L",
+     "CPE 309",
+     "CPE 309L",
+     "CPE 310",
+     "CPE 311L",
+     "CPE 312L",
+     "CPE 313L",
+     "CPE 314",
+     "CPE 316"
+    ]
+   },
+   {
+    "code": "CPE 415L",
+    "title": "Elective 2",
+    "units": 1,
+    "year": 4,
+    "sem": "1",
+    "prereqs": [
+     "CPE 312L"
+    ]
+   },
+   {
+    "code": "CPE 406D",
+    "title": "CpE Practice and Design 2",
+    "units": 2,
+    "year": 4,
+    "sem": "2",
+    "prereqs": [
+     "CPE 404D"
+    ]
+   },
+   {
+    "code": "CPE 407D",
+    "title": "Seminars and Field Trip",
+    "units": 1,
+    "year": 4,
+    "sem": "2",
+    "prereqs": [
+     "CPE 307",
+     "CPE 308",
+     "CPE 308L",
+     "CPE 311L",
+     "CPE 312L",
+     "CPE 313L",
+     "CPE 314",
+     "CPE 316",
+     "CPE 401",
+     "CPE 401L",
+     "CPE 402",
+     "CPE 402L",
+     "CPE 404D",
+     "CPE 405",
+     "CPE 405L"
+    ]
+   },
+   {
+    "code": "CPE 409",
+    "title": "Emerging Technologies in CpE",
+    "units": 3,
+    "year": 4,
+    "sem": "2",
+    "prereqs": [
+     "CPE 307",
+     "CPE 308",
+     "CPE 308L",
+     "CPE 311L",
+     "CPE 312L",
+     "CPE 313L",
+     "CPE 314",
+     "CPE 316",
+     "CPE 401",
+     "CPE 401L",
+     "CPE 402",
+     "CPE 402L",
+     "CPE 404D",
+     "CPE 405",
+     "CPE 405L"
+    ]
+   },
+   {
+    "code": "CPE 403L",
+    "title": "Elective 3",
+    "units": 1,
+    "year": 4,
+    "sem": "2",
+    "prereqs": [
+     "CPE 415L"
+    ]
+   },
+   {
+    "code": "CPE 412L",
+    "title": "CPE Course Enhancement",
+    "units": 1,
+    "year": 4,
+    "sem": "2",
+    "prereqs": [
+     "CPE 307",
+     "CPE 308",
+     "CPE 308L",
+     "CPE 311L",
+     "CPE 312L",
+     "CPE 313L",
+     "CPE 314",
+     "CPE 316",
+     "CPE 401",
+     "CPE 401L",
+     "CPE 402",
+     "CPE 402L",
+     "CPE 404D",
+     "CPE 405",
+     "CPE 405L",
+     "CPE 410",
+     "CPE 415L"
+    ]
+   }
+  ],
+  "requiredCodes": [
+   "AAP 101",
+   "AE 101",
+   "COE 100",
+   "COE 101",
+   "COE 102",
+   "COE 103",
+   "COE 103L",
+   "COE 104",
+   "COE 105",
+   "COE 105L",
+   "COE 201",
+   "COE 202",
+   "CPE 103",
+   "CPE 104L",
+   "CPE 105L",
+   "CPE 201",
+   "CPE 202L",
+   "CPE 203",
+   "CPE 203L",
+   "CPE 204L",
+   "CPE 205",
+   "CPE 206L",
+   "CPE 207",
+   "CPE 207L",
+   "CPE 208",
+   "CPE 209",
+   "CPE 209L",
+   "CPE 210*",
+   "CPE 301",
+   "CPE 301L",
+   "CPE 302",
+   "CPE 302L",
+   "CPE 303",
+   "CPE 304",
+   "CPE 304L",
+   "CPE 305",
+   "CPE 306",
+   "CPE 307",
+   "CPE 308",
+   "CPE 308L",
+   "CPE 309",
+   "CPE 309L",
+   "CPE 310",
+   "CPE 311L",
+   "CPE 312L",
+   "CPE 313L",
+   "CPE 314",
+   "CPE 316",
+   "CPE 401",
+   "CPE 401L",
+   "CPE 402",
+   "CPE 402L",
+   "CPE 403L",
+   "CPE 404D",
+   "CPE 405",
+   "CPE 405L",
+   "CPE 406D",
+   "CPE 407D",
+   "CPE 409",
+   "CPE 410",
+   "CPE 412L",
+   "CPE 415L",
+   "ETH 101",
+   "MMW 101",
+   "NSTP 10",
+   "NSTP 11",
+   "OJT CPE",
+   "PAL 101",
+   "PCM 101",
+   "PE 10",
+   "PE 11",
+   "PE 12",
+   "PE 13",
+   "RLW 101",
+   "RPH-101",
+   "SSP 101D*",
+   "STS 101",
+   "TCW 101",
+   "UTS 101"
+  ]
+ }
+}
