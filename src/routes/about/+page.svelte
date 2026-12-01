@@ -23,11 +23,11 @@
 		},
 		{
 			q: 'How does the planner decide when I graduate?',
-			a: 'BulSU program checklists are coming soon, so the planner shows a notice instead of a plan for now. Once a checklist is in, it places every remaining course in the earliest sem that meets its prerequisites, that ALAB SMS has offered the course in and that fits your unit cap.'
+			a: 'With the extension installed, the planner uses your real curriculum from ALAB SMS, so every program gets a plan. Without it, the planner uses BulSU checklists we have verified, starting with BS Computer Engineering; other programs show a notice until their checklist is added. Either way it places every remaining course in the earliest sem that meets its prerequisites, that ALAB SMS has offered the course in and that fits your unit cap.'
 		},
 		{
 			q: 'My program is missing or a course looks wrong.',
-			a: 'BulSU checklists are still being added. When yours is in, select the course in the planner and choose Fix this course if something looks wrong. Your plan uses the fix right away, and you can send it to BulSU Tools so the checklist is fixed for everyone.'
+			a: 'Pick your program in the header first. If it shows as coming soon, the checklist is still being added. When yours is in, or when you import grades through the extension, select the course in the planner and choose Fix this course if something looks wrong. Your plan uses the fix right away, and you can send it to BulSU Tools so the checklist is fixed for everyone.'
 		},
 		{
 			q: 'Can I use it on my phone?',
