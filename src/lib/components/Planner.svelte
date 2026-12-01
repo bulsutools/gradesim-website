@@ -47,8 +47,8 @@
 	import StatusLabel from './StatusLabel.svelte';
 	import './planner.css';
 
-	const model = $derived(modelFor(app.program.code, planTrack(app.program, app.grades, app.s.track), app.specialization, app.fixes));
-	const quality = $derived(getProgramDataQuality(app.program.code));
+	const model = $derived(modelFor(app.program.code, planTrack(app.program, app.grades, app.s.track), app.specialization, app.fixes, app.program.live ? app.program : null));
+	const quality = $derived(getProgramDataQuality(app.program.code, undefined, app.program));
 	const options = $derived(app.s.plannerOptions ?? DEFAULT_PLANNER_OPTIONS);
 	const input = $derived<PlannerInput>({
 		gradesData: app.grades,
@@ -325,8 +325,8 @@
 
 	function savePlan() {
 		closeMenu();
-		const plan = makePlanFile(app.s.selectedProgram, input);
-		download(`gradesim-plan-${app.s.selectedProgram}-${today()}.json`, new Blob([JSON.stringify(plan, null, 2)], { type: 'application/json' }));
+		const plan = makePlanFile(app.program.code, input, app.program);
+		download(`gradesim-plan-${app.program.code}-${today()}.json`, new Blob([JSON.stringify(plan, null, 2)], { type: 'application/json' }));
 		status = 'Plan saved as a file.';
 	}
 
@@ -337,8 +337,8 @@
 			notice = { text: r.kind === 'error' ? r.message : 'That file has grades, not a plan. Load it from the Grades tab.', bad: true };
 			return;
 		}
-		if (r.plan.program !== app.s.selectedProgram) {
-			const name = ALL_PROGRAMS[r.plan.program]?.name || r.plan.program;
+		if (r.plan.program !== app.program.code) {
+			const name = r.plan.program === 'ALAB' ? 'your ALAB SMS curriculum' : ALL_PROGRAMS[r.plan.program]?.name || r.plan.program;
 			if (!confirm(`This plan is for ${name}. Switch to ${name} and load it? Your current marks and moves are replaced.`)) return;
 		}
 		app.applyPlan(r.plan);
@@ -354,7 +354,7 @@
 			if (model.byCode.has(code)) marks[code] = 'passed';
 		});
 		const plan = {
-			...makePlanFile(model.code, { ...input, customCourseStatus: marks, substitutions: {} }),
+			...makePlanFile(model.code, { ...input, customCourseStatus: marks, substitutions: {} }, model.program),
 			track: model.track,
 			specialization: model.specialization,
 			startAbs: view.startAbs
@@ -377,7 +377,7 @@
 		closeMenu();
 		if (!view || !layout) return;
 		const bytes = writeXlsx(buildPlannerSheets(exportModel(view, layout.list, layout.primary)));
-		download(`gradesim-plan-${app.s.selectedProgram}-${today()}.xlsx`, new Blob([bytes as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+		download(`gradesim-plan-${app.program.code}-${today()}.xlsx`, new Blob([bytes as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
 		status = 'Excel file downloaded.';
 	}
 
@@ -525,7 +525,7 @@
 	{:else if fix}
 		<p class="pl-muted">
 			Your fix is in your plan{fix.sent ? ' and was sent' : ''}.
-			{#if !fix.sent}<button type="button" class="textbtn" onclick={sendFixes}>Send to BulSU Tools</button>{/if}
+			{#if !fix.sent && !app.program.live}<button type="button" class="textbtn" onclick={sendFixes}>Send to BulSU Tools</button>{/if}
 			<button type="button" class="textbtn" onclick={() => (fixing = c.code)}>Change it</button>
 		</p>
 	{:else}
@@ -764,9 +764,9 @@
 						</li>
 					{/each}
 				</ul>
-				<p class="pl-muted">Your plan already uses these. Sending them lets BulSU Tools fix the checklist for everyone. Only the fixes are sent, never your grades.</p>
+				<p class="pl-muted">{app.program.live ? 'Your plan already uses these. This checklist comes from your ALAB SMS curriculum, so fixes stay on this device.' : 'Your plan already uses these. Sending them lets BulSU Tools fix the checklist for everyone. Only the fixes are sent, never your grades.'}</p>
 				<div class="pl-actions">
-					{#if app.fixes.some((f) => !f.sent)}<button type="button" class="btn btn-secondary" onclick={sendFixes}><Icon name="upload" />Send to BulSU Tools</button>{/if}
+					{#if app.fixes.some((f) => !f.sent) && !app.program.live}<button type="button" class="btn btn-secondary" onclick={sendFixes}><Icon name="upload" />Send to BulSU Tools</button>{/if}
 				</div>
 			</section>
 		{/if}

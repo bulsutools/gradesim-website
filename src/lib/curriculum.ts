@@ -48,6 +48,14 @@ export interface Program {
 	specializations?: Record<string, Specialization>;
 	majorCourses: ChecklistCourse[];
 	requiredCodes?: string[];
+	/** Built from live ALAB SMS curriculumData; not in PROGRAMS/ALL_PROGRAMS. */
+	live?: boolean;
+	/** The curriculum code ALAB SMS reported (e.g. "BSCpE (Revised 2024)"). */
+	curriculumCode?: string;
+	/** A per-student catalog (live programs) replacing UPLB_CATALOG for this program. */
+	catalog?: Record<string, CatalogEntry>;
+	/** The raw ALAB SMS curriculum this program was built from; plan files embed it. */
+	curriculumData?: unknown;
 }
 
 export const UPLB_PROGRAMS = programsJson as unknown as Record<string, Program>;
@@ -412,17 +420,18 @@ export function countCompletedGE(completedCourses: Done[]): number {
  * prereqShare is the share of named courses with prerequisites from the
  * checklist or the catalog. Under 30% means the plan mostly ignores course order.
  */
-export function getProgramDataQuality(programCode: string, catalog: Record<string, CatalogEntry> = UPLB_CATALOG) {
-	const program = ALL_PROGRAMS[programCode];
-	if (!program) return { confident: false, prereqShare: 0, reasons: ["This program isn't in GradeSim yet."] };
-	const named = (program.majorCourses || []).filter((c) => !c.genericRequirement);
+export function getProgramDataQuality(programCode: string, catalog?: Record<string, CatalogEntry>, program?: Program) {
+	const p = program ?? ALL_PROGRAMS[programCode];
+	const cat = catalog ?? p?.catalog ?? UPLB_CATALOG;
+	if (!p) return { confident: false, prereqShare: 0, reasons: ["This program isn't in GradeSim yet."] };
+	const named = (p.majorCourses || []).filter((c) => !c.genericRequirement);
 	const withPrereqs = named.filter((c) => {
-		const entry = catalog[normalizeCourseCode(c.code)];
+		const entry = cat[normalizeCourseCode(c.code)];
 		return (c.prereqs || []).length > 0 || !!(entry && (entry.pre || entry.co || entry.standing));
 	});
 	const prereqShare = named.length ? withPrereqs.length / named.length : 0;
 	const reasons: string[] = [];
-	if (!program.available) reasons.push('The checklist for this program is incomplete, so the plan may miss courses.');
+	if (!p.available) reasons.push('The checklist for this program is incomplete, so the plan may miss courses.');
 	if (prereqShare < 0.3)
 		reasons.push(
 			`Only ${Math.round(prereqShare * 100)}% of courses have known prerequisites, so the plan may put courses in the wrong order.`

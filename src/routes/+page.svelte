@@ -161,8 +161,8 @@
 			return;
 		}
 		const plan = result.plan;
-		if (plan.program !== app.s.selectedProgram && app.hasData) {
-			const name = ALL_PROGRAMS[plan.program]?.name || plan.program;
+		if (plan.program !== app.program.code && app.hasData) {
+			const name = plan.program === 'ALAB' ? 'your ALAB SMS curriculum' : ALL_PROGRAMS[plan.program]?.name || plan.program;
 			if (!confirm(`This plan is for ${name}. Switch to ${name} and load it? Your current planner marks and moves are replaced.`)) return;
 		}
 		app.applyPlan(plan);
