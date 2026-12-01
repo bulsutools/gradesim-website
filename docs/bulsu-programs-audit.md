@@ -20,7 +20,7 @@ mixed-case BulSU/CHED convention students recognize (`BSCpE`, `BSCE`, `BLIS`).
   `SC-` (Sarmiento), `HC-` (Hagonoy), `SRC-` (San Rafael). Main campus has no
   prefix.
 - **Program codes are provisional** until verified per-program against ALAB SMS.
-  Entries marked provisional in the remap spec: `BSMtE`, `BS-ENT`, `BALM`,
+  Entries marked provisional in the remap spec: `BSMEE`, `BS-ENT`, `BALM`,
   `BS-CRIM`, `BSIS`, `BSBio`, `BSEnvSci`, `BSMath-*`, `BSES-FC`, `BSES-FM`,
   `CertPE`, `BSPW`, `EdD`, `DPADM`, `MPE`, `MAEd`, `MOE`, `MSCIVIL`, `MSCS`,
   `MSECE`, `SC-BSDSA`, `SRC-BSMT`.
@@ -72,7 +72,7 @@ mixed-case BulSU/CHED convention students recognize (`BSCpE`, `BSCE`, `BLIS`).
 | BSIE | COE | BS Industrial Engineering | false |
 | BSMfE | COE | BS Manufacturing Engineering | false |
 | BSME | COE | BS Mechanical Engineering | false |
-| BSMtE | COE | BS Mechatronics Engineering | false |
+| BSMEE | COE | BS Mechatronics Engineering | false |
 | BECE | CPTED — College of Professional Teacher Education | Bachelor of Early Childhood Education | false |
 | BEED | CPTED | Bachelor of Elementary Education | false |
 | BPE | CPTED | Bachelor of Physical Education | false |
