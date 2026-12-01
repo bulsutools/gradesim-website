@@ -973,8 +973,8 @@
    "UTS 101"
   ]
  },
- "BFA": {
-  "code": "BFA",
+ "BFA-VC": {
+  "code": "BFA-VC",
   "name": "BFA Visual Communication",
   "college": "CAFA",
   "collegeName": "College of Architecture and Fine Arts",
@@ -1005,8 +1005,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-ARCH": {
-  "code": "BS-ARCH",
+ "BSArch": {
+  "code": "BSArch",
   "name": "BS Architecture",
   "college": "CAFA",
   "collegeName": "College of Architecture and Fine Arts",
@@ -1021,8 +1021,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BA-BROADCASTING": {
-  "code": "BA-BROADCASTING",
+ "BAB": {
+  "code": "BAB",
   "name": "BA Broadcasting",
   "college": "CAL",
   "collegeName": "College of Arts and Letters",
@@ -1037,8 +1037,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BA-JOURNALISM": {
-  "code": "BA-JOURNALISM",
+ "BAJ": {
+  "code": "BAJ",
   "name": "BA Journalism",
   "college": "CAL",
   "collegeName": "College of Arts and Letters",
@@ -1053,8 +1053,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BFA-PERFART": {
-  "code": "BFA-PERFART",
+ "BFAPAT": {
+  "code": "BFAPAT",
   "name": "BFA Performing Arts (Theater Track)",
   "college": "CAL",
   "collegeName": "College of Arts and Letters",
@@ -1069,8 +1069,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-MALPAKAS": {
-  "code": "BS-MALPAKAS",
+ "BSPW": {
+  "code": "BSPW",
   "name": "Batsilyer ng Sining sa Malikhaing Pagsulat",
   "college": "CAL",
   "collegeName": "College of Arts and Letters",
@@ -1085,8 +1085,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BSACC": {
-  "code": "BSACC",
+ "BSA": {
+  "code": "BSA",
   "name": "BS Accountancy",
   "college": "CBEA",
   "collegeName": "College of Business and Accountancy",
@@ -1149,8 +1149,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-ENTRE": {
-  "code": "BS-ENTRE",
+ "BS-ENT": {
+  "code": "BS-ENT",
   "name": "BS Entrepreneurship",
   "college": "CBEA",
   "collegeName": "College of Business and Accountancy",
@@ -1165,8 +1165,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BA-LEGAL": {
-  "code": "BA-LEGAL",
+ "BALM": {
+  "code": "BALM",
   "name": "BA Legal Management",
   "college": "CCJE",
   "collegeName": "College of Criminal Justice and Criminology",
@@ -1229,8 +1229,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BSLIS": {
-  "code": "BSLIS",
+ "BLIS": {
+  "code": "BLIS",
   "name": "BS Library and Information Science",
   "college": "CICT",
   "collegeName": "College of Information and Communications Technology",
@@ -1453,8 +1453,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BALL": {
-  "code": "BALL",
+ "LL.B": {
+  "code": "LL.B",
   "name": "Bachelor of Laws",
   "college": "CLAW",
   "collegeName": "College of Law",
@@ -1501,9 +1501,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-CIVIL": {
-  "code": "BS-CIVIL",
-  "name": "BS Civil",
+ "BSCE": {
+  "code": "BSCE",
+  "name": "BS Civil Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
   "campus": "main",
@@ -1517,9 +1517,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-ELEC": {
-  "code": "BS-ELEC",
-  "name": "BS Electrical",
+ "BSEE": {
+  "code": "BSEE",
+  "name": "BS Electrical Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
   "campus": "main",
@@ -1533,9 +1533,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-ELECTRONICS": {
-  "code": "BS-ELECTRONICS",
-  "name": "BS Electronics",
+ "BSECE": {
+  "code": "BSECE",
+  "name": "BS Electronics Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
   "campus": "main",
@@ -1549,9 +1549,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-INDUSTRIAL": {
-  "code": "BS-INDUSTRIAL",
-  "name": "BS Industrial",
+ "BSIE": {
+  "code": "BSIE",
+  "name": "BS Industrial Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
   "campus": "main",
@@ -1565,9 +1565,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-MFG": {
-  "code": "BS-MFG",
-  "name": "BS Manufacturing",
+ "BSMfE": {
+  "code": "BSMfE",
+  "name": "BS Manufacturing Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
   "campus": "main",
@@ -1581,9 +1581,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-MECHANICAL": {
-  "code": "BS-MECHANICAL",
-  "name": "BS Mechanical",
+ "BSME": {
+  "code": "BSME",
+  "name": "BS Mechanical Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
   "campus": "main",
@@ -1597,8 +1597,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-MECHATRONICS": {
-  "code": "BS-MECHATRONICS",
+ "BSMtE": {
+  "code": "BSMtE",
   "name": "BS Mechatronics Engineering",
   "college": "COE",
   "collegeName": "College of Engineering",
@@ -1615,7 +1615,7 @@
  },
  "BECE": {
   "code": "BECE",
-  "name": "BECE",
+  "name": "Bachelor of Early Childhood Education",
   "college": "CPTED",
   "collegeName": "College of Professional Teacher Education",
   "campus": "main",
@@ -1631,7 +1631,7 @@
  },
  "BEED": {
   "code": "BEED",
-  "name": "BEEd",
+  "name": "Bachelor of Elementary Education",
   "college": "CPTED",
   "collegeName": "College of Professional Teacher Education",
   "campus": "main",
@@ -1647,7 +1647,7 @@
  },
  "BPE": {
   "code": "BPE",
-  "name": "BPE",
+  "name": "Bachelor of Physical Education",
   "college": "CPTED",
   "collegeName": "College of Professional Teacher Education",
   "campus": "main",
@@ -1805,8 +1805,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-BIO": {
-  "code": "BS-BIO",
+ "BSBio": {
+  "code": "BSBio",
   "name": "BS Biology",
   "college": "CS",
   "collegeName": "College of Science",
@@ -1821,8 +1821,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-ENVS": {
-  "code": "BS-ENVS",
+ "BSEnvSci": {
+  "code": "BSEnvSci",
   "name": "BS Environmental Science",
   "college": "CS",
   "collegeName": "College of Science",
@@ -1853,8 +1853,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-MATH-STAT": {
-  "code": "BS-MATH-STAT",
+ "BSMath-STAT": {
+  "code": "BSMath-STAT",
   "name": "BS Math Applied Statistics",
   "college": "CS",
   "collegeName": "College of Science",
@@ -1869,8 +1869,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-MATH-BIZAPP": {
-  "code": "BS-MATH-BIZAPP",
+ "BSMath-BIZAPP": {
+  "code": "BSMath-BIZAPP",
   "name": "BS Math Business Applications",
   "college": "CS",
   "collegeName": "College of Science",
@@ -1885,8 +1885,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BS-MATH-CS": {
-  "code": "BS-MATH-CS",
+ "BSMath-CS": {
+  "code": "BSMath-CS",
   "name": "BS Math Computer Science",
   "college": "CS",
   "collegeName": "College of Science",
@@ -1901,8 +1901,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BSES-FITCOACH": {
-  "code": "BSES-FITCOACH",
+ "BSES-FC": {
+  "code": "BSES-FC",
   "name": "BS Exercise and Sports Sciences Fitness and Sports Coaching",
   "college": "CSER",
   "collegeName": "College of Sports, Exercise and Recreation",
@@ -1917,8 +1917,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BSES-FITMGT": {
-  "code": "BSES-FITMGT",
+ "BSES-FM": {
+  "code": "BSES-FM",
   "name": "BS Exercise and Sports Sciences Fitness and Sports Management",
   "college": "CSER",
   "collegeName": "College of Sports, Exercise and Recreation",
@@ -1933,8 +1933,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "CERT-PE": {
-  "code": "CERT-PE",
+ "CertPE": {
+  "code": "CertPE",
   "name": "Certificate of Physical Education",
   "college": "CSER",
   "collegeName": "College of Sports, Exercise and Recreation",
@@ -1949,8 +1949,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BSPA": {
-  "code": "BSPA",
+ "BPA": {
+  "code": "BPA",
   "name": "BS Public Administration",
   "college": "CSSP",
   "collegeName": "College of Social Sciences and Philosophy",
@@ -1997,8 +1997,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "EDD": {
-  "code": "EDD",
+ "EdD": {
+  "code": "EdD",
   "name": "Doctor of Education",
   "college": "GS",
   "collegeName": "Graduate School",
@@ -2013,8 +2013,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "PHD": {
-  "code": "PHD",
+ "PhD": {
+  "code": "PhD",
   "name": "Doctor of Philosophy",
   "college": "GS",
   "collegeName": "Graduate School",
@@ -2093,8 +2093,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MAED": {
-  "code": "MAED",
+ "MAEd": {
+  "code": "MAEd",
   "name": "MA in Education",
   "college": "GS",
   "collegeName": "Graduate School",
@@ -2173,9 +2173,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MS-CIVIL": {
-  "code": "MS-CIVIL",
-  "name": "MS Civil",
+ "MSCIVIL": {
+  "code": "MSCIVIL",
+  "name": "MS Civil Engineering",
   "college": "GS",
   "collegeName": "Graduate School",
   "campus": "main",
@@ -2189,9 +2189,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MS-CS": {
-  "code": "MS-CS",
-  "name": "MS Computer",
+ "MSCS": {
+  "code": "MSCS",
+  "name": "MS Computer Engineering",
   "college": "GS",
   "collegeName": "Graduate School",
   "campus": "main",
@@ -2205,8 +2205,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MS-ECE": {
-  "code": "MS-ECE",
+ "MSECE": {
+  "code": "MSECE",
   "name": "MS Electronics and Communications Engineering",
   "college": "GS",
   "collegeName": "Graduate School",
@@ -2221,9 +2221,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BEED": {
-  "code": "BUSTOS-BEED",
-  "name": "BEEd",
+ "BC-BEED": {
+  "code": "BC-BEED",
+  "name": "Bachelor of Elementary Education",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2237,9 +2237,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BECE": {
-  "code": "BUSTOS-BECE",
-  "name": "BECE",
+ "BC-BECE": {
+  "code": "BC-BECE",
+  "name": "Bachelor of Early Childhood Education",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2253,8 +2253,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSED-SCI": {
-  "code": "BUSTOS-BSED-SCI",
+ "BC-BSED-SCI": {
+  "code": "BC-BSED-SCI",
   "name": "BSEd Science",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2269,8 +2269,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSED-ENG-MAND": {
-  "code": "BUSTOS-BSED-ENG-MAND",
+ "BC-BSED-ENG-MAND": {
+  "code": "BC-BSED-ENG-MAND",
   "name": "BSEd English minor Mandarin",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2285,8 +2285,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSED-MATH": {
-  "code": "BUSTOS-BSED-MATH",
+ "BC-BSED-MATH": {
+  "code": "BC-BSED-MATH",
   "name": "BSEd Math",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2301,8 +2301,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSED-SOCST": {
-  "code": "BUSTOS-BSED-SOCST",
+ "BC-BSED-SOCST": {
+  "code": "BC-BSED-SOCST",
   "name": "BSEd Social Studies",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2317,9 +2317,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BPE": {
-  "code": "BUSTOS-BPE",
-  "name": "BPE",
+ "BC-BPE": {
+  "code": "BC-BPE",
+  "name": "Bachelor of Physical Education",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2333,9 +2333,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSBA-FM": {
-  "code": "BUSTOS-BSBA-FM",
-  "name": "BSBA FM",
+ "BC-BSBA-FM": {
+  "code": "BC-BSBA-FM",
+  "name": "BSBA Financial Management",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2349,8 +2349,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSBA-MKT": {
-  "code": "BUSTOS-BSBA-MKT",
+ "BC-BSBA-MKT": {
+  "code": "BC-BSBA-MKT",
   "name": "BSBA Marketing Management",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2365,8 +2365,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BS-ENTRE": {
-  "code": "BUSTOS-BS-ENTRE",
+ "BC-BS-ENT": {
+  "code": "BC-BS-ENT",
   "name": "BS Entrepreneurship",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2381,9 +2381,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSIT": {
-  "code": "BUSTOS-BSIT",
-  "name": "BSIT",
+ "BC-BSIT": {
+  "code": "BC-BSIT",
+  "name": "BS Information Technology",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2397,8 +2397,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSCE": {
-  "code": "BUSTOS-BSCE",
+ "BC-BSCpE": {
+  "code": "BC-BSCpE",
   "name": "BS Computer Engineering",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2413,8 +2413,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BSIE": {
-  "code": "BUSTOS-BSIE",
+ "BC-BSIE": {
+  "code": "BC-BSIE",
   "name": "BS Industrial Engineering",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
@@ -2429,9 +2429,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BIT-AUTO": {
-  "code": "BUSTOS-BIT-AUTO",
-  "name": "BIT Automotive",
+ "BC-BIT-AUTO": {
+  "code": "BC-BIT-AUTO",
+  "name": "BIT Automotive Technology",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2445,9 +2445,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BIT-DRAFT-DG": {
-  "code": "BUSTOS-BIT-DRAFT-DG",
-  "name": "BIT Drafting and Digital Graphics",
+ "BC-BIT-DRAFT-DG": {
+  "code": "BC-BIT-DRAFT-DG",
+  "name": "BIT Drafting and Digital Graphics Technology",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2461,9 +2461,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BIT-COM": {
-  "code": "BUSTOS-BIT-COM",
-  "name": "BIT Computer",
+ "BC-BIT-COM": {
+  "code": "BC-BIT-COM",
+  "name": "BIT Computer Technology",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2477,9 +2477,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BIT-ET": {
-  "code": "BUSTOS-BIT-ET",
-  "name": "BIT Electronics",
+ "BC-BIT-ET": {
+  "code": "BC-BIT-ET",
+  "name": "BIT Electronics Technology",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2493,9 +2493,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BIT-ELEC": {
-  "code": "BUSTOS-BIT-ELEC",
-  "name": "BIT Electrical",
+ "BC-BIT-ELEC": {
+  "code": "BC-BIT-ELEC",
+  "name": "BIT Electrical Technology",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2509,9 +2509,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "BUSTOS-BIT-FP": {
-  "code": "BUSTOS-BIT-FP",
-  "name": "BIT Food Processing",
+ "BC-BIT-FP": {
+  "code": "BC-BIT-FP",
+  "name": "BIT Food Processing Technology",
   "college": "BUSTOS",
   "collegeName": "Bustos Campus",
   "campus": "Bustos",
@@ -2525,9 +2525,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BEED": {
-  "code": "MEN-BEED",
-  "name": "BEEd",
+ "MC-BEED": {
+  "code": "MC-BEED",
+  "name": "Bachelor of Elementary Education",
   "college": "MEN",
   "collegeName": "Meneses Campus",
   "campus": "Meneses",
@@ -2541,8 +2541,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSED-ENG": {
-  "code": "MEN-BSED-ENG",
+ "MC-BSED-ENG": {
+  "code": "MC-BSED-ENG",
   "name": "BSEd English",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2557,8 +2557,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSED-FIL": {
-  "code": "MEN-BSED-FIL",
+ "MC-BSED-FIL": {
+  "code": "MC-BSED-FIL",
   "name": "BSEd Filipino",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2573,8 +2573,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSED-MATH": {
-  "code": "MEN-BSED-MATH",
+ "MC-BSED-MATH": {
+  "code": "MC-BSED-MATH",
   "name": "BSEd Math",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2589,8 +2589,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSED-SCI": {
-  "code": "MEN-BSED-SCI",
+ "MC-BSED-SCI": {
+  "code": "MC-BSED-SCI",
   "name": "BSEd Science",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2605,8 +2605,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BPE": {
-  "code": "MEN-BPE",
+ "MC-BPE": {
+  "code": "MC-BPE",
   "name": "BPE (School Physical Education)",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2621,9 +2621,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSHM": {
-  "code": "MEN-BSHM",
-  "name": "BSHM",
+ "MC-BSHM": {
+  "code": "MC-BSHM",
+  "name": "BS Hospitality Management",
   "college": "MEN",
   "collegeName": "Meneses Campus",
   "campus": "Meneses",
@@ -2637,8 +2637,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSCE": {
-  "code": "MEN-BSCE",
+ "MC-BSCpE": {
+  "code": "MC-BSCpE",
   "name": "BS Computer Engineering",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2653,9 +2653,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSBA": {
-  "code": "MEN-BSBA",
-  "name": "BSBA",
+ "MC-BSBA": {
+  "code": "MC-BSBA",
+  "name": "BS Business Administration",
   "college": "MEN",
   "collegeName": "Meneses Campus",
   "campus": "Meneses",
@@ -2669,9 +2669,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BSIT": {
-  "code": "MEN-BSIT",
-  "name": "BSIT",
+ "MC-BSIT": {
+  "code": "MC-BSIT",
+  "name": "BS Information Technology",
   "college": "MEN",
   "collegeName": "Meneses Campus",
   "campus": "Meneses",
@@ -2685,9 +2685,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BIT-FP": {
-  "code": "MEN-BIT-FP",
-  "name": "BIT Food Processing",
+ "MC-BIT-FP": {
+  "code": "MC-BIT-FP",
+  "name": "BIT Food Processing Technology",
   "college": "MEN",
   "collegeName": "Meneses Campus",
   "campus": "Meneses",
@@ -2701,8 +2701,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BIT-COMTECH": {
-  "code": "MEN-BIT-COMTECH",
+ "MC-BIT-COMTECH": {
+  "code": "MC-BIT-COMTECH",
   "name": "BIT Computer Technology",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2717,8 +2717,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "MEN-BIT-ET": {
-  "code": "MEN-BIT-ET",
+ "MC-BIT-ET": {
+  "code": "MC-BIT-ET",
   "name": "BIT Electronics Technology",
   "college": "MEN",
   "collegeName": "Meneses Campus",
@@ -2733,8 +2733,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSED-ENG": {
-  "code": "SAR-BSED-ENG",
+ "SC-BSED-ENG": {
+  "code": "SC-BSED-ENG",
   "name": "BSEd English",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
@@ -2749,8 +2749,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSED-FIL": {
-  "code": "SAR-BSED-FIL",
+ "SC-BSED-FIL": {
+  "code": "SC-BSED-FIL",
   "name": "BSEd Filipino",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
@@ -2765,8 +2765,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSED-MATH": {
-  "code": "SAR-BSED-MATH",
+ "SC-BSED-MATH": {
+  "code": "SC-BSED-MATH",
   "name": "BSEd Math",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
@@ -2781,8 +2781,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSED-SCI": {
-  "code": "SAR-BSED-SCI",
+ "SC-BSED-SCI": {
+  "code": "SC-BSED-SCI",
   "name": "BSEd Science",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
@@ -2797,8 +2797,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSED-SOCST": {
-  "code": "SAR-BSED-SOCST",
+ "SC-BSED-SOCST": {
+  "code": "SC-BSED-SOCST",
   "name": "BSEd Social Studies",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
@@ -2813,9 +2813,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BIT-COM": {
-  "code": "SAR-BIT-COM",
-  "name": "BIT Computer",
+ "SC-BIT-COM": {
+  "code": "SC-BIT-COM",
+  "name": "BIT Computer Technology",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2829,9 +2829,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BIT-DRAFT": {
-  "code": "SAR-BIT-DRAFT",
-  "name": "BIT Drafting",
+ "SC-BIT-DRAFT": {
+  "code": "SC-BIT-DRAFT",
+  "name": "BIT Drafting Technology",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2845,9 +2845,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BIT-ET": {
-  "code": "SAR-BIT-ET",
-  "name": "BIT Electronics",
+ "SC-BIT-ET": {
+  "code": "SC-BIT-ET",
+  "name": "BIT Electronics Technology",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2861,9 +2861,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BIT-FP": {
-  "code": "SAR-BIT-FP",
-  "name": "BIT Food Processing",
+ "SC-BIT-FP": {
+  "code": "SC-BIT-FP",
+  "name": "BIT Food Processing Technology",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2877,9 +2877,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSBA": {
-  "code": "SAR-BSBA",
-  "name": "BSBA",
+ "SC-BSBA": {
+  "code": "SC-BSBA",
+  "name": "BS Business Administration",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2893,8 +2893,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BS-ENTRE": {
-  "code": "SAR-BS-ENTRE",
+ "SC-BS-ENT": {
+  "code": "SC-BS-ENT",
   "name": "BS Entrepreneurship",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
@@ -2909,9 +2909,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSHM": {
-  "code": "SAR-BSHM",
-  "name": "BSHM",
+ "SC-BSHM": {
+  "code": "SC-BSHM",
+  "name": "BS Hospitality Management",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2925,9 +2925,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSTM": {
-  "code": "SAR-BSTM",
-  "name": "BSTourism",
+ "SC-BSTM": {
+  "code": "SC-BSTM",
+  "name": "BS Tourism Management",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2941,9 +2941,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BSIT": {
-  "code": "SAR-BSIT",
-  "name": "BSIT",
+ "SC-BSIT": {
+  "code": "SC-BSIT",
+  "name": "BS Information Technology",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
   "campus": "Sarmiento",
@@ -2957,8 +2957,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SAR-BS-DSA": {
-  "code": "SAR-BS-DSA",
+ "SC-BSDSA": {
+  "code": "SC-BSDSA",
   "name": "BS Data Science and Analytics (Geospatial and Big Data)",
   "college": "SAR",
   "collegeName": "Sarmiento Campus",
@@ -2973,8 +2973,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BSED-ENG-MAND": {
-  "code": "HAG-BSED-ENG-MAND",
+ "HC-BSED-ENG-MAND": {
+  "code": "HC-BSED-ENG-MAND",
   "name": "BSEd English minor Mandarin",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
@@ -2989,8 +2989,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BSED-MATH": {
-  "code": "HAG-BSED-MATH",
+ "HC-BSED-MATH": {
+  "code": "HC-BSED-MATH",
   "name": "BSEd Math",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
@@ -3005,9 +3005,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BEED": {
-  "code": "HAG-BEED",
-  "name": "BEEd",
+ "HC-BEED": {
+  "code": "HC-BEED",
+  "name": "Bachelor of Elementary Education",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
   "campus": "Hagonoy",
@@ -3021,9 +3021,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BTE-HOMEEC": {
-  "code": "HAG-BTE-HOMEEC",
-  "name": "BTE Home Economics",
+ "HC-BTE-HOMEEC": {
+  "code": "HC-BTE-HOMEEC",
+  "name": "BTE Major Home Economics",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
   "campus": "Hagonoy",
@@ -3037,9 +3037,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BTE-IA": {
-  "code": "HAG-BTE-IA",
-  "name": "BTE Industrial Arts",
+ "HC-BTE-IA": {
+  "code": "HC-BTE-IA",
+  "name": "BTE Major Industrial Arts",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
   "campus": "Hagonoy",
@@ -3053,9 +3053,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BSHM": {
-  "code": "HAG-BSHM",
-  "name": "BSHM",
+ "HC-BSHM": {
+  "code": "HC-BSHM",
+  "name": "BS Hospitality Management",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
   "campus": "Hagonoy",
@@ -3069,9 +3069,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BSTM": {
-  "code": "HAG-BSTM",
-  "name": "BSTourism",
+ "HC-BSTM": {
+  "code": "HC-BSTM",
+  "name": "BS Tourism Management",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
   "campus": "Hagonoy",
@@ -3085,9 +3085,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BSIT": {
-  "code": "HAG-BSIT",
-  "name": "BSIT",
+ "HC-BSIT": {
+  "code": "HC-BSIT",
+  "name": "BS Information Technology",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
   "campus": "Hagonoy",
@@ -3101,8 +3101,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BIT-COMTECH": {
-  "code": "HAG-BIT-COMTECH",
+ "HC-BIT-COMTECH": {
+  "code": "HC-BIT-COMTECH",
   "name": "BIT Computer Technology",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
@@ -3117,9 +3117,9 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "HAG-BIT-FP": {
-  "code": "HAG-BIT-FP",
-  "name": "BIT Food Processing",
+ "HC-BIT-FP": {
+  "code": "HC-BIT-FP",
+  "name": "BIT Food Processing Technology",
   "college": "HAG",
   "collegeName": "Hagonoy Campus",
   "campus": "Hagonoy",
@@ -3133,8 +3133,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SRR-BSPSY": {
-  "code": "SRR-BSPSY",
+ "SRC-BSPSY": {
+  "code": "SRC-BSPSY",
   "name": "BS Psychology",
   "college": "SRR",
   "collegeName": "San Rafael Campus",
@@ -3149,8 +3149,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SRR-BSMT": {
-  "code": "SRR-BSMT",
+ "SRC-BSMT": {
+  "code": "SRC-BSMT",
   "name": "BS Medical Technology",
   "college": "SRR",
   "collegeName": "San Rafael Campus",
@@ -3165,8 +3165,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SRR-BSN": {
-  "code": "SRR-BSN",
+ "SRC-BSN": {
+  "code": "SRC-BSN",
   "name": "BS Nursing",
   "college": "SRR",
   "collegeName": "San Rafael Campus",
@@ -3181,8 +3181,8 @@
   "majorCourses": [],
   "requiredCodes": []
  },
- "SRR-BS-BIO": {
-  "code": "SRR-BS-BIO",
+ "SRC-BSBio": {
+  "code": "SRC-BSBio",
   "name": "BS Biology",
   "college": "SRR",
   "collegeName": "San Rafael Campus",
