@@ -74,10 +74,10 @@ test('what-if fail on a planned course adds a hypothetical attempt and a retake'
 });
 
 test('every program builds a plan without throwing', () => {
-	// BSEE stands in for BSCE: until the BulSU catalog renames its Computer
-	// Engineering code to BSCpE, BSCE resolves to the BulSU program, which has
-	// no PHYS 71.
-	for (const code of ['BSCS', 'BSBIO', 'BSEE', 'DVM', 'BACOMM', 'ASDC']) {
+	// BSMATE stands in for the engineering slots: BSEE/BSCE/BSIE/BSME all
+	// collide with BulSU COE codes in ALL_PROGRAMS (BulSU wins), and those
+	// BulSU entries are available:false with empty checklists.
+	for (const code of ['BSCS', 'BSBIO', 'BSMATE', 'DVM', 'BACOMM', 'ASDC']) {
 		const m = modelFor(code)!;
 		const v = compute(m, { ...input(), gradesData: null, plannerOptions: DEFAULT_PLANNER_OPTIONS }, now);
 		expect(buildColumns(v).list.length).toBeGreaterThan(0);
@@ -93,7 +93,7 @@ test('a term of 18 units plus HK and NSTP is not an overload', () => {
 });
 
 test('the checklist load lets a blank BS EE plan take its prescribed heavy sems', () => {
-	const m = modelFor('BSEE')!;
+	const m = modelFor('BSMATE')!;
 	const facts = (cap: 18 | 'checklist') => {
 		const v = compute(m, { ...input(), gradesData: null, plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, cap } }, now);
 		return buildColumns(v).list.map((c) => columnFacts(c, v));
@@ -105,7 +105,7 @@ test('the checklist load lets a blank BS EE plan take its prescribed heavy sems'
 });
 
 test('a setting says what it does to graduation, and a sem under the minimum load is marked', () => {
-	const m = modelFor('BSEE')!;
+	const m = modelFor('BSMATE')!;
 	const blank = (o = {}) => compute(m, { ...input(), gradesData: null, plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, ...o } }, now);
 	const v = blank();
 	expect(optionEffect(v, { cap: 18 }, now)).toBe('your graduation sem stays the same.');
@@ -184,8 +184,10 @@ test('the sem that has started is Now, and a course marked as taken now sits in 
 });
 
 test('a delayed plan says when midyear classes would move graduation earlier', () => {
-	const m = modelFor('BSEE')!;
-	const plan = (over: Partial<PlannerInput> = {}) => compute(m, { ...input(), gradesData: null, whatif: { code: 'PHYS 71', mode: 'fail' }, ...over }, now);
+	// BSCHEM + CHEM 111: PHYS 71 whatif doesn't trigger midyearHint on the
+	// non-colliding UPLB programs, and BSEE/BSCE now resolve to BulSU.
+	const m = modelFor('BSCHEM')!;
+	const plan = (over: Partial<PlannerInput> = {}) => compute(m, { ...input(), gradesData: null, whatif: { code: 'CHEM 111', mode: 'fail' }, ...over }, now);
 	expect(midyearHint(plan(), now)).toMatch(/^With midyear classes, you'd graduate .+, which is earlier\.$/);
 	expect(midyearHint(plan({ plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, midyear: true } }), now)).toBe('');
 	expect(midyearHint(plan({ whatif: null }), now)).toBe('');
