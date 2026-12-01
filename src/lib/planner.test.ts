@@ -13,6 +13,7 @@ import {
 	columnFacts,
 	compute,
 	DEFAULT_PLANNER_OPTIONS,
+	makePlanFile,
 	midyearHint,
 	modelFor,
 	optionEffect,
@@ -21,6 +22,7 @@ import {
 	type PlannerInput
 } from './planner.ts';
 import { gradeResult } from './requirements.ts';
+import type { CurriculumData } from './alab-curriculum.ts';
 
 const now = new Date(2024, 9, 1); // October 2024: 1st sem AY 2024-25 is underway
 const model = modelFor('BSCS')!;
@@ -192,3 +194,34 @@ test('a delayed plan says when midyear classes would move graduation earlier', (
 	expect(midyearHint(plan({ plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, midyear: true } }), now)).toBe('');
 	expect(midyearHint(plan({ whatif: null }), now)).toBe('');
 });
+
+test('a live program plans through modelFor with its own catalog', async () => {
+	const { alabProgram } = await import('./alab-curriculum.ts');
+	const curriculumData = (await import('./fixtures/curriculum-data.json')).default;
+	const p = alabProgram(curriculumData as CurriculumData)!;
+	const m = modelFor('ALAB', null, null, [], p)!;
+	expect(m).toBeTruthy();
+	expect(m.program.code).toBe('ALAB');
+	expect(m.courses).toHaveLength(20); // RPH-101 survives via the catalog-known-code path
+	// Catalog requisites are in the graph: COE 105 waits on COE 102.
+	const coe105 = m.byCode.get('COE 105')!;
+	expect(coe105.pre).toEqual([['COE 102']]);
+	// Without the override 'ALAB' resolves nothing.
+	expect(modelFor('ALAB')).toBeNull();
+});
+
+test('a plan file for a live program carries curriculumData and validates', async () => {
+	const { alabProgram } = await import('./alab-curriculum.ts');
+	const curriculumData = (await import('./fixtures/curriculum-data.json')).default;
+	const p = alabProgram(curriculumData as CurriculumData)!;
+	const plan = makePlanFile('ALAB', input(), p);
+	expect(plan.program).toBe('ALAB');
+	expect(plan.curriculumData).toBeTruthy();
+	const { checkPlan } = await import('./planner.ts');
+	expect(checkPlan(plan)).toBe('');
+	// Without curriculumData an 'ALAB' plan is rejected.
+	expect(checkPlan({ ...plan, curriculumData: undefined })).toContain("doesn't have yet");
+	// And a static plan still works.
+	expect(checkPlan(makePlanFile('BSCS', input()))).toBe('');
+});
+

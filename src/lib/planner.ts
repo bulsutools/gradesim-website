@@ -3,6 +3,7 @@
 
 import type { ChecklistFix } from './fix.ts';
 import { UPLB_CATALOG } from './catalog.ts';
+import { alabProgram, type CurriculumData } from './alab-curriculum.ts';
 import {
 	detectTrack,
 	isNonGwaCourseCode,
@@ -154,18 +155,22 @@ export function modelFor(
 	code: string,
 	chosenTrack: string | null = null,
 	chosenSpecialization: string | null = null,
-	fixes: ChecklistFix[] = []
+	fixes: ChecklistFix[] = [],
+	program?: Program | null
 ): Model | null {
-	const program = ALL_PROGRAMS[code];
-	if (!program || !program.majorCourses) return null;
-	const track = resolveTrack(program, chosenTrack);
-	const specialization = resolveSpecialization(program, chosenSpecialization);
-	const key = `${code}:${track}:${specialization}:${JSON.stringify(fixes)}`;
+	const p = program ?? ALL_PROGRAMS[code];
+	if (!p || !p.majorCourses) return null;
+	const track = resolveTrack(p, chosenTrack);
+	const specialization = resolveSpecialization(p, chosenSpecialization);
+	// Live programs carry their own curriculum; its data can change between
+	// imports, so the catalog joins the cache key.
+	const catalogKey = p.live ? JSON.stringify(p.catalog ?? {}) : '';
+	const key = `${code}:${track}:${specialization}:${catalogKey}:${JSON.stringify(fixes)}`;
 	if (!models.has(key)) {
-		const courses = applyFixes(plannerCourseList(program, track, UPLB_CATALOG, specialization), fixes);
+		const courses = applyFixes(plannerCourseList(p, track, p.catalog ?? UPLB_CATALOG, specialization), fixes);
 		models.set(key, {
 			code,
-			program,
+			program: p,
 			track,
 			specialization,
 			courses,
@@ -745,6 +750,8 @@ export interface PlanFile {
 	track?: string | null;
 	specialization?: string | null;
 	startAbs?: number;
+	/** The live curriculum a plan for program 'ALAB' needs to rebuild its checklist. */
+	curriculumData?: unknown;
 }
 
 /** Returns a friendly reason the file can't be used, or '' when it's fine. */
@@ -754,7 +761,10 @@ export function checkPlan(p: unknown): string {
 	if (!isObj(p) || p.source !== 'elbi-gradesim-plan') return "That file isn't a GradeSim course plan. Pick a file made with Save plan.";
 	if (p.version !== 1) return 'A newer GradeSim saved that plan. Reload this page, then load it again.';
 	const prog = ALL_PROGRAMS[String(p.program)];
-	if (!prog || !prog.majorCourses) return "That plan is for a program GradeSim doesn't have yet, so nothing changed.";
+	// A live program ('ALAB') isn't in ALL_PROGRAMS; its plan file carries the
+	// curriculumData needed to rebuild it, and checkPlan verifies it parses.
+	const live = String(p.program) === 'ALAB' && alabProgram(p.curriculumData as CurriculumData) != null;
+	if (!live && (!prog || !prog.majorCourses)) return "That plan is for a program GradeSim doesn't have yet, so nothing changed.";
 	const o = p.plannerOptions;
 	const w = p.whatif;
 	const ok =
@@ -772,18 +782,20 @@ export function checkPlan(p: unknown): string {
 
 export const today = (d = new Date()) => d.toLocaleDateString('en-CA'); // local YYYY-MM-DD
 
-export function makePlanFile(programCode: string, input: PlannerInput): PlanFile {
+export function makePlanFile(programCode: string, input: PlannerInput, program?: Program | null): PlanFile {
+	const live = program?.live ? program : null;
 	return {
 		source: 'elbi-gradesim-plan',
 		version: 1,
 		savedAt: new Date().toISOString(),
-		program: programCode,
+		program: live ? 'ALAB' : programCode,
 		whatif: input.whatif,
 		customCourseStatus: input.customCourseStatus,
 		plannerPins: input.plannerPins,
 		plannerPetitions: input.plannerPetitions,
 		plannerOptions: input.plannerOptions,
-		substitutions: input.substitutions
+		substitutions: input.substitutions,
+		...(live ? { curriculumData: live.curriculumData ?? null } : {})
 	};
 }
 

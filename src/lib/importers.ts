@@ -2,6 +2,7 @@
 // a planner plan file, the extension bridge reply, and manual edits. All pure.
 
 import { ALL_PROGRAMS } from './curriculum.ts';
+import { alabProgram, type CurriculumData } from './alab-curriculum.ts';
 import { manualTermKey, valueId, type AmisGradeValue, type GradesData, type SemNo } from './grades.ts';
 import { checkPlan, type PlanFile, type PlannerInput, type PlannerOptions } from './planner.ts';
 
@@ -24,6 +25,8 @@ export interface GradesPatch {
 	fetchedAt?: number;
 	track?: string;
 	plan?: Pick<PlannerInput, 'customCourseStatus' | 'plannerPins' | 'plannerPetitions'> & { plannerOptions: PlannerOptions };
+	/** The student's live ALAB SMS curriculum; builds the 'ALAB' program when it parses. */
+	curriculumData?: unknown;
 }
 
 /**
@@ -36,6 +39,9 @@ export function parseBackup(obj: unknown): GradesPatch | string {
 	if (!isObj(obj) || obj.source !== 'elbi-gradesim') return "That file isn't a GradeSim backup, so nothing changed. Pick a file from Save backup, or a plan from Save plan.";
 	if (!isGradesData(obj.gradesData)) return 'That backup has no grades in it yet. Open ALAB SMS with the extension installed, then save a new backup.';
 	const patch: GradesPatch = { gradesData: obj.gradesData };
+	// A curriculum that parses to a real program makes this a live import: the
+	// student's own checklist replaces the static pick until another program is chosen.
+	if (obj.curriculumData != null && alabProgram(obj.curriculumData as CurriculumData)) patch.curriculumData = obj.curriculumData;
 	if (typeof obj.selectedProgram === 'string' && ALL_PROGRAMS[obj.selectedProgram]) patch.selectedProgram = obj.selectedProgram;
 	if (Array.isArray(obj.excludedCourses)) patch.excludedCourses = obj.excludedCourses.map(String);
 	if (isObj(obj.substitutions) && Object.values(obj.substitutions).every((v) => typeof v === 'string')) {
@@ -90,6 +96,7 @@ export function makeBackup(s: {
 	selectedSpecializations?: Record<string, string>;
 	fetchedAt?: number | null;
 	track?: string | null;
+	curriculumData?: unknown;
 	customCourseStatus?: PlannerInput['customCourseStatus'];
 	plannerPins?: PlannerInput['plannerPins'];
 	plannerPetitions?: PlannerInput['plannerPetitions'];
@@ -103,6 +110,7 @@ export function makeBackup(s: {
 		substitutions: s.substitutions,
 		removals: s.removals ?? {},
 		selectedSpecializations: s.selectedSpecializations ?? {},
+		...(s.curriculumData != null ? { curriculumData: s.curriculumData } : {}),
 		...(s.fetchedAt ? { fetchedAt: s.fetchedAt } : {}),
 		...(s.track ? { selectedTracks: { [s.selectedProgram]: s.track } } : {}),
 		customCourseStatus: s.customCourseStatus ?? {},

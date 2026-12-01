@@ -12,9 +12,9 @@
 	const rows = $derived(amisCourses(app.grades));
 	const detected = $derived(detectTrack(app.program, rows));
 	const track = $derived(planTrack(app.program, app.grades, app.s.track));
-	const quality = $derived(getProgramDataQuality(app.program.code));
+	const quality = $derived(getProgramDataQuality(app.program.code, undefined, app.program));
 	const left = $derived.by(() => {
-		const model = app.program.available ? modelFor(app.program.code, track, app.specialization, app.fixes) : null;
+		const model = app.program.available ? modelFor(app.program.code, track, app.specialization, app.fixes, app.program.live ? app.program : null) : null;
 		if (!model) return null;
 		return remainingRequirements(
 			model.courses,

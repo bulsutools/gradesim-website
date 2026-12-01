@@ -3,6 +3,7 @@
 
 import type { ChecklistFix } from './fix.ts';
 import { DEFAULT_PROGRAM, PLACEHOLDER_PROGRAM, PROGRAMS, resolveSpecialization } from './curriculum.ts';
+import { alabProgram, type CurriculumData } from './alab-curriculum.ts';
 import { calculateGWA, parseAMISData, type GradesData } from './grades.ts';
 import type { GradesPatch } from './importers.ts';
 import { applyRemovals } from './requirements.ts';
@@ -35,6 +36,8 @@ export interface Saved {
 	plannerOptions: PlannerOptions | null;
 	/** Program code to the student's own corrections to its checklist. */
 	checklistFixes: Record<string, ChecklistFix[]>;
+	/** The student's live ALAB SMS curriculum, when the extension or a backup brought one. */
+	curriculumData: unknown;
 }
 
 export const blank = (): Saved => ({
@@ -53,7 +56,8 @@ export const blank = (): Saved => ({
 	plannerPins: {},
 	plannerPetitions: {},
 	plannerOptions: null,
-	checklistFixes: {}
+	checklistFixes: {},
+	curriculumData: null
 });
 
 const OLD_HK: Record<string, string> = { 'HK 1': 'HK 11', 'HK 2': 'HK 12', 'HK 3': 'HK 12 (2)', 'HK 4': 'HK 12 (3)' };
@@ -93,7 +97,9 @@ class AppState {
 	courses = $derived(parseAMISData(this.grades));
 	excluded = $derived(new Set(this.s.excludedCourses));
 	gwa = $derived(calculateGWA(this.courses, this.excluded));
-	program = $derived(PROGRAMS[this.s.selectedProgram] ?? PLACEHOLDER_PROGRAM);
+	/** The live program built from curriculumData, or null for static programs. */
+	liveProgram = $derived(this.s.curriculumData != null ? alabProgram(this.s.curriculumData as CurriculumData) : null);
+	program = $derived(this.liveProgram ?? PROGRAMS[this.s.selectedProgram] ?? PLACEHOLDER_PROGRAM);
 	hasData = $derived(this.courses.length > 0);
 	specialization = $derived(resolveSpecialization(this.program, this.s.selectedSpecializations[this.program.code]));
 	fixes = $derived(this.s.checklistFixes[this.program.code] ?? []);
@@ -117,6 +123,11 @@ class AppState {
 		this.s.source = source;
 		this.s.fetchedAt = patch.fetchedAt ?? null;
 		this.s.handEdited = false;
+		// A patch that parses to a live curriculum switches the planner to the
+		// student's own checklist; a patch naming a real program switches back.
+		// A bare grades refresh leaves whichever is in place alone.
+		if (patch.curriculumData != null) this.s.curriculumData = patch.curriculumData;
+		else if (patch.selectedProgram) this.s.curriculumData = null;
 		if (patch.selectedProgram) this.s.selectedProgram = PROGRAMS[patch.selectedProgram] ? patch.selectedProgram : DEFAULT_PROGRAM;
 		if (patch.excludedCourses) this.s.excludedCourses = patch.excludedCourses;
 		if (patch.substitutions) this.s.substitutions = patch.substitutions;
@@ -133,6 +144,8 @@ class AppState {
 	refreshGrades(patch: GradesPatch) {
 		this.s.gradesData = patch.gradesData;
 		this.s.fetchedAt = patch.fetchedAt ?? null;
+		// A newer curriculum replaces the live one; its absence leaves it alone.
+		if (patch.curriculumData != null) this.s.curriculumData = patch.curriculumData;
 	}
 
 	/** A grade added, changed or removed by hand. */
@@ -159,7 +172,13 @@ class AppState {
 	}
 
 	applyPlan(plan: PlanFile) {
-		this.s.selectedProgram = PROGRAMS[plan.program] ? plan.program : DEFAULT_PROGRAM;
+		if (plan.program === 'ALAB') {
+			// A live plan carries its curriculum; rebuild the program from it.
+			if (plan.curriculumData != null) this.s.curriculumData = plan.curriculumData;
+		} else {
+			this.s.curriculumData = null;
+			this.s.selectedProgram = PROGRAMS[plan.program] ? plan.program : DEFAULT_PROGRAM;
+		}
 		this.s.customCourseStatus = plan.customCourseStatus;
 		this.s.plannerPins = plan.plannerPins;
 		this.s.plannerPetitions = plan.plannerPetitions;

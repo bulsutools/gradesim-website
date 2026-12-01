@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import backup from './fixtures/backup.json';
+import curriculumData from './fixtures/curriculum-data.json';
 import { BULSU_PROGRAMS } from './curriculum.ts';
 import { addCourse, makeBackup, parseImport, removeCourse, setGrade } from './importers.ts';
 import { parseAMISData, type GradesData } from './grades.ts';
@@ -50,6 +51,35 @@ test('a BulSU program code survives a backup round-trip', () => {
 	});
 	const r = parseImport(JSON.stringify(file));
 	expect(r).toMatchObject({ kind: 'grades', patch: { selectedProgram: code } });
+});
+
+test('a backup carrying curriculumData marks a live import and round-trips it', () => {
+	const withCurriculum = { ...backup, curriculumData };
+	const r = parseImport(JSON.stringify(withCurriculum));
+	expect(r.kind).toBe('grades');
+	if (r.kind !== 'grades') return;
+	expect(r.patch.curriculumData).toEqual(curriculumData);
+	// selectedProgram stays whatever static pick the backup named; the live
+	// program is derived from curriculumData, not stored as 'ALAB'.
+	expect(r.patch.selectedProgram).toBe('BSCS');
+
+	const file = makeBackup({
+		gradesData: backup.gradesData as GradesData,
+		selectedProgram: 'BSCS',
+		excludedCourses: [],
+		substitutions: {},
+		curriculumData
+	});
+	expect(file.curriculumData).toEqual(curriculumData);
+	const back = parseImport(JSON.stringify(file));
+	expect(back.kind === 'grades' && back.patch.curriculumData).toEqual(curriculumData);
+});
+
+test('curriculumData that does not parse is ignored, not fatal', () => {
+	const r = parseImport(JSON.stringify({ ...backup, curriculumData: { blocks: [] } }));
+	expect(r.kind).toBe('grades');
+	if (r.kind !== 'grades') return;
+	expect(r.patch.curriculumData).toBeUndefined();
 });
 
 test('a backup carries the track, the plan and when ALAB SMS was read', () => {
