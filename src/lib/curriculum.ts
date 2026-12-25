@@ -118,11 +118,11 @@ export const COLLEGES: Record<string, string> = {
 	MEN: 'Meneses Campus',
 	SAR: 'Sarmiento Campus',
 	HAG: 'Hagonoy Campus',
-	SRR: 'San Rafael Campus'
+	SRC: 'San Rafael Campus'
 };
 
 /** College codes that are BulSU external campuses, not real colleges. */
-export const BULSU_CAMPUS_CODES = new Set(['BUSTOS', 'MEN', 'SAR', 'HAG', 'SRR']);
+export const BULSU_CAMPUS_CODES = new Set(['BUSTOS', 'MEN', 'SAR', 'HAG', 'SRC']);
 
 /** Programs grouped by college, names sorted, for the program picker. Programs with available false show as coming soon. */
 export function programsByCollege(): { college: string; name: string; programs: Program[] }[] {

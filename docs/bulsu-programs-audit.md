@@ -2,10 +2,11 @@
 
 Data source: `src/lib/data/programs-bulsu.json`. Every entry except `BSCpE` is
 `available: false` with empty `majorCourses`/`requiredCodes` — curricula not yet
-extracted. Names are full official degree names where the source list was terse.
+extracted. Names are display names, abbreviated from the official degree names
+(degree type kept where it is not a BS, e.g. `BPA`, `LL.B`, `JD`, `BPE`).
 
-**Entry count: 140** (1 available: BSCpE; 78 main campus; 61 across 5 external
-campuses).
+**Entry count: 142** (1 available: BSCpE; 79 main campus; 63 across 5 external
+campuses: Bustos 20, Meneses 13, Sarmiento 16, Hagonoy 10, San Rafael 4).
 
 ## Code scheme
 
@@ -39,12 +40,12 @@ mixed-case BulSU/CHED convention students recognize (`BSCpE`, `BSCE`, `BLIS`).
 | BAJ | CAL | BA Journalism | false |
 | BFAPAT | CAL | BFA Performing Arts (Theater Track) | false |
 | BSPW | CAL | Batsilyer ng Sining sa Malikhaing Pagsulat | false |
-| BSA | CBEA — College of Business and Accountancy | BS Accountancy | false |
+| BSA | CBEA — College of Business Education and Accountancy | BS Accountancy | false |
 | BSBA-ECO | CBEA | BSBA Business Economics | false |
 | BSBA-FM | CBEA | BSBA Financial Management | false |
 | BSBA-MKT | CBEA | BSBA Marketing Management | false |
 | BS-ENT | CBEA | BS Entrepreneurship | false |
-| BALM | CCJE — College of Criminal Justice and Criminology | BA Legal Management | false |
+| BALM | CCJE — College of Criminal Justice Education | BA Legal Management | false |
 | BS-CRIM | CCJE | BS Criminology | false |
 | BSHM | CHTM — College of Hospitality and Tourism Management | BS Hospitality Management | false |
 | BSTM | CHTM | BS Tourism Management | false |
@@ -94,7 +95,7 @@ mixed-case BulSU/CHED convention students recognize (`BSCpE`, `BSCE`, `BLIS`).
 | BSES-FC | CSER — College of Sports, Exercise and Recreation | BS Exercise and Sports Sciences Fitness and Sports Coaching | false |
 | BSES-FM | CSER | BS Exercise and Sports Sciences Fitness and Sports Management | false |
 | CertPE | CSER | Certificate of Physical Education | false |
-| BPA | CSSP — College of Social Sciences and Philosophy | BS Public Administration | false |
+| BPA | CSSP — College of Social Sciences and Philosophy | Bachelor of Public Administration | false |
 | BSPSY | CSSP | BS Psychology | false |
 | BSSW | CSSP | BS Social Work | false |
 | EdD | GS — Graduate School | Doctor of Education | false |
@@ -125,6 +126,7 @@ Campus prefix = real ALAB SMS campus code. `college`/`campus` fields unchanged.
 | BC-BSED-MATH | Bustos | BUSTOS | BSEd Math | false |
 | BC-BSED-SOCST | Bustos | BUSTOS | BSEd Social Studies | false |
 | BC-BPE | Bustos | BUSTOS | Bachelor of Physical Education | false |
+| BC-BTE-HOMEEC | Bustos | BUSTOS | BTE Major Home Economics | false |
 | BC-BSBA-FM | Bustos | BUSTOS | BSBA Financial Management | false |
 | BC-BSBA-MKT | Bustos | BUSTOS | BSBA Marketing Management | false |
 | BC-BS-ENT | Bustos | BUSTOS | BS Entrepreneurship | false |
@@ -132,7 +134,7 @@ Campus prefix = real ALAB SMS campus code. `college`/`campus` fields unchanged.
 | BC-BSCpE | Bustos | BUSTOS | BS Computer Engineering | false |
 | BC-BSIE | Bustos | BUSTOS | BS Industrial Engineering | false |
 | BC-BIT-AUTO | Bustos | BUSTOS | BIT Automotive Technology | false |
-| BC-BIT-DRAFT-DG | Bustos | BUSTOS | BIT Drafting and Digital Graphics | false |
+| BC-BIT-DRAFT-DG | Bustos | BUSTOS | BIT Drafting and Digital Graphics Technology | false |
 | BC-BIT-COM | Bustos | BUSTOS | BIT Computer Technology | false |
 | BC-BIT-ET | Bustos | BUSTOS | BIT Electronics Technology | false |
 | BC-BIT-ELEC | Bustos | BUSTOS | BIT Electrical Technology | false |
@@ -150,7 +152,8 @@ Campus prefix = real ALAB SMS campus code. `college`/`campus` fields unchanged.
 | MC-BIT-FP | Meneses | MEN | BIT Food Processing Technology | false |
 | MC-BIT-COMTECH | Meneses | MEN | BIT Computer Technology | false |
 | MC-BIT-ET | Meneses | MEN | BIT Electronics Technology | false |
-| SC-BSED-ENG | Sarmiento | SAR — Sarmiento Campus | BSEd English | false |
+| SC-BEED | Sarmiento | SAR — Sarmiento Campus | BS Elementary Education | false |
+| SC-BSED-ENG | Sarmiento | SAR | BSEd English | false |
 | SC-BSED-FIL | Sarmiento | SAR | BSEd Filipino | false |
 | SC-BSED-MATH | Sarmiento | SAR | BSEd Math | false |
 | SC-BSED-SCI | Sarmiento | SAR | BSEd Science | false |
@@ -175,17 +178,25 @@ Campus prefix = real ALAB SMS campus code. `college`/`campus` fields unchanged.
 | HC-BSIT | Hagonoy | HAG | BS Information Technology | false |
 | HC-BIT-COMTECH | Hagonoy | HAG | BIT Computer Technology | false |
 | HC-BIT-FP | Hagonoy | HAG | BIT Food Processing Technology | false |
-| SRC-BSPSY | San Rafael | SRR — San Rafael Campus | BS Psychology | false |
-| SRC-BSMT | San Rafael | SRR | BS Medical Technology | false |
-| SRC-BSN | San Rafael | SRR | BS Nursing | false |
-| SRC-BSBio | San Rafael | SRR | BS Biology | false |
+| SRC-BSPSY | San Rafael | SRC — San Rafael Campus | BS Psychology | false |
+| SRC-BSMT | San Rafael | SRC | BS Medical Technology | false |
+| SRC-BSN | San Rafael | SRC | BS Nursing | false |
+| SRC-BSBio | San Rafael | SRC | BS Biology | false |
 
 ## Decisions / ambiguities
 
 - **Code scheme**: see "Code scheme" above. Campus prefixes are real ALAB SMS
   campus codes (`BC`, `MC`, `SC`, `HC`, `SRC`); the old `BUSTOS-`, `MEN-`,
-  `SAR-`, `HAG-`, `SRR-` prefixes were renamed. `college`/`collegeName`/`campus`
-  field values were not changed.
+  `SAR-`, `HAG-`, `SRR-` prefixes were renamed. The San Rafael `college` key is
+  `SRC` to match its prefixes; the other campus `college` keys are `BUSTOS`,
+  `MEN`, `SAR`, `HAG` and their `collegeName` values are the campus names.
+- **Catalog completeness**: cross-checked against the two source lists
+  (`bulacan_state_university_academic_programs.md` and
+  `bulacan_state_university_external_campuses_programs.md`) on 2026-12-25.
+  Added the two missing entries `BC-BTE-HOMEEC` (Bustos BTE Home Economics)
+  and `SC-BEED` (Sarmiento BS Elementary Education). Counts are now 79 main +
+  63 external = 142 entries (Bustos 20, Meneses 13, Sarmiento 16, Hagonoy 10,
+  San Rafael 4).
 - **External "BS Computer Engineering"/"BS Industrial Engineering"**: mapped to
   `BC-BSCpE`/`MC-BSCpE`/`BC-BSIE` — same degree as main `BSCpE`/`BSIE`, different
   campus. Name fields keep the program name only; the `campus` field
@@ -193,11 +204,10 @@ Campus prefix = real ALAB SMS campus code. `college`/`campus` fields unchanged.
 - **BIT codes**: BulSU-internal slugs, kept as `BIT-*`; only the campus prefix
   changed. Name fields expanded to full "BIT … Technology" forms on external
   campuses.
-- **College name expansions** (source used short codes only): CBEA =
-  "College of Business and Accountancy", CCJE = "College of Criminal Justice
-  and Criminology", CHTM = "College of Hospitality and Tourism Management",
-  CICT = "College of Information and Communications Technology". Verify against
-  official BulSU naming.
+- **College names**: taken from the source list — CBEA = "College of Business
+  Education and Accountancy", CCJE = "College of Criminal Justice Education",
+  CHTM = "College of Hospitality and Tourism Management", CICT = "College of
+  Information and Communications Technology".
 - **BSED variants**: "BSEd English" → `BSED-ENG`; "...minor Mandarin" →
   `BSED-ENG-MAND`; "BSEd Sciences" → `BSED-SCI`, "BSEd Science" (external) →
   `BSED-SCI` on that campus (same slug — plural vs singular may be the same
@@ -210,7 +220,8 @@ Campus prefix = real ALAB SMS campus code. `college`/`campus` fields unchanged.
   Administration" (`MC-BSBA`, `SC-BSBA`) and Bustos lists `-FM`/`-MKT`
   specializations.
 - **BTE variants**: "BTE Major X" → `BTE-HOMEEC`, `BTE-IA`, `BTE-ICT`; external
-  "BTE Home Economics"/"BTE Industrial Arts" map to the same suffix codes.
+  "BTE Home Economics"/"BTE Industrial Arts" map to the same suffix codes
+  (`BC-BTE-HOMEEC` on Bustos; `HC-BTE-HOMEEC` and `HC-BTE-IA` on Hagonoy).
 - **BSCpE naming**: main "BS Computer Engineering" keyed `BSCpE` (official
   BulSU program code, mixed case). External campuses use `BC-BSCpE`/`MC-BSCpE`.
 - **Law**: "Bachelor of Laws" → `LL.B`; "Juris Doctor" → `JD`.

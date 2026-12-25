@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import {
 	ALL_PROGRAMS,
@@ -70,4 +71,38 @@ test('every catalog code resolves through the shared lookups', () => {
 	// UPLB codes still resolve for old plan files — and BulSU's Computer
 	// Engineering must not be confused with UPLB's BS Civil Engineering.
 	expect(ALL_PROGRAMS.BSCS?.name).toBeTruthy();
+});
+
+test('catalog covers the full BulSU source list', () => {
+	const byCampus: Record<string, number> = {};
+	for (const p of entries) {
+		const campus = p.campus ?? 'main';
+		byCampus[campus] = (byCampus[campus] ?? 0) + 1;
+	}
+	expect(byCampus).toEqual({
+		main: 79,
+		Bustos: 20,
+		Meneses: 13,
+		Sarmiento: 16,
+		Hagonoy: 10,
+		'San Rafael': 4
+	});
+	expect(BULSU_PROGRAMS['BC-BTE-HOMEEC']?.name).toBe('BTE Major Home Economics');
+	expect(BULSU_PROGRAMS['SC-BEED']?.name).toBe('BS Elementary Education');
+	expect(BULSU_PROGRAMS.BPA?.name).toBe('Bachelor of Public Administration');
+	expect(BULSU_PROGRAMS.BSA?.collegeName).toBe('College of Business Education and Accountancy');
+	expect(BULSU_PROGRAMS.BALM?.collegeName).toBe('College of Criminal Justice Education');
+	expect(BULSU_PROGRAMS['SRC-BSPSY']?.college).toBe('SRC');
+});
+
+test('static program-courses index stays in sync with the catalog', () => {
+	const index = JSON.parse(readFileSync('static/program-courses.json', 'utf8')) as Record<
+		string,
+		{ name: string; courses: string[] }
+	>;
+	expect(Object.keys(index).sort()).toEqual(Object.keys(BULSU_PROGRAMS).sort());
+	for (const [code, p] of Object.entries(BULSU_PROGRAMS)) {
+		expect(index[code].name, code).toBe(p.name);
+		expect(index[code].courses, code).toEqual(p.majorCourses.map((c) => c.code).filter(Boolean));
+	}
 });
