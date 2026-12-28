@@ -34,15 +34,21 @@
 		{#if onApp && app.ready && (app.hasData || app.blank) && groups.length}
 			<label class="program">
 				<span class="visually-hidden">Your degree program</span>
-				<select class="select" bind:value={app.s.selectedProgram}>
-					{#each groups as g (g.college)}
-						<optgroup label={g.name}>
-							{#each g.programs as p (p.code)}
-								<option value={p.code} disabled={!p.available}>{p.available ? p.name : `${p.name}, coming soon`}</option>
-							{/each}
-						</optgroup>
-					{/each}
-				</select>
+				{#if app.liveProgram}
+					<select class="select" disabled>
+						<option>{app.liveProgram.name}{app.liveProgram.curriculumCode ? ` (${app.liveProgram.curriculumCode})` : ''} · live from ALAB SMS</option>
+					</select>
+				{:else}
+					<select class="select" bind:value={app.s.selectedProgram}>
+						{#each groups as g (g.college)}
+							<optgroup label={g.name}>
+								{#each g.programs as p (p.code)}
+									<option value={p.code} disabled={!p.available}>{p.available ? p.name : `${p.name}, coming soon`}</option>
+								{/each}
+							</optgroup>
+						{/each}
+					</select>
+				{/if}
 			</label>
 		{/if}
 

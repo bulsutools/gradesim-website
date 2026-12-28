@@ -13,6 +13,7 @@ import {
 	columnFacts,
 	compute,
 	DEFAULT_PLANNER_OPTIONS,
+	makePlanFile,
 	midyearHint,
 	modelFor,
 	optionEffect,
@@ -21,6 +22,7 @@ import {
 	type PlannerInput
 } from './planner.ts';
 import { gradeResult } from './requirements.ts';
+import type { CurriculumData } from './alab-curriculum.ts';
 
 const now = new Date(2024, 9, 1); // October 2024: 1st sem AY 2024-25 is underway
 const model = modelFor('BSCS')!;
@@ -74,7 +76,10 @@ test('what-if fail on a planned course adds a hypothetical attempt and a retake'
 });
 
 test('every program builds a plan without throwing', () => {
-	for (const code of ['BSCS', 'BSBIO', 'BSCE', 'DVM', 'BACOMM', 'ASDC']) {
+	// BSMATE stands in for the engineering slots: BSEE/BSCE/BSIE/BSME all
+	// collide with BulSU COE codes in ALL_PROGRAMS (BulSU wins), and those
+	// BulSU entries are available:false with empty checklists.
+	for (const code of ['BSCS', 'BSBIO', 'BSMATE', 'DVM', 'BACOMM', 'ASDC']) {
 		const m = modelFor(code)!;
 		const v = compute(m, { ...input(), gradesData: null, plannerOptions: DEFAULT_PLANNER_OPTIONS }, now);
 		expect(buildColumns(v).list.length).toBeGreaterThan(0);
@@ -90,7 +95,7 @@ test('a term of 18 units plus HK and NSTP is not an overload', () => {
 });
 
 test('the checklist load lets a blank BS EE plan take its prescribed heavy sems', () => {
-	const m = modelFor('BSEE')!;
+	const m = modelFor('BSMATE')!;
 	const facts = (cap: 18 | 'checklist') => {
 		const v = compute(m, { ...input(), gradesData: null, plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, cap } }, now);
 		return buildColumns(v).list.map((c) => columnFacts(c, v));
@@ -102,7 +107,7 @@ test('the checklist load lets a blank BS EE plan take its prescribed heavy sems'
 });
 
 test('a setting says what it does to graduation, and a sem under the minimum load is marked', () => {
-	const m = modelFor('BSEE')!;
+	const m = modelFor('BSMATE')!;
 	const blank = (o = {}) => compute(m, { ...input(), gradesData: null, plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, ...o } }, now);
 	const v = blank();
 	expect(optionEffect(v, { cap: 18 }, now)).toBe('your graduation sem stays the same.');
@@ -181,9 +186,42 @@ test('the sem that has started is Now, and a course marked as taken now sits in 
 });
 
 test('a delayed plan says when midyear classes would move graduation earlier', () => {
-	const m = modelFor('BSCE')!;
-	const plan = (over: Partial<PlannerInput> = {}) => compute(m, { ...input(), gradesData: null, whatif: { code: 'PHYS 71', mode: 'fail' }, ...over }, now);
+	// BSCHEM + CHEM 111: PHYS 71 whatif doesn't trigger midyearHint on the
+	// non-colliding UPLB programs, and BSEE/BSCE now resolve to BulSU.
+	const m = modelFor('BSCHEM')!;
+	const plan = (over: Partial<PlannerInput> = {}) => compute(m, { ...input(), gradesData: null, whatif: { code: 'CHEM 111', mode: 'fail' }, ...over }, now);
 	expect(midyearHint(plan(), now)).toMatch(/^With midyear classes, you'd graduate .+, which is earlier\.$/);
 	expect(midyearHint(plan({ plannerOptions: { ...DEFAULT_PLANNER_OPTIONS, midyear: true } }), now)).toBe('');
 	expect(midyearHint(plan({ whatif: null }), now)).toBe('');
 });
+
+test('a live program plans through modelFor with its own catalog', async () => {
+	const { alabProgram } = await import('./alab-curriculum.ts');
+	const curriculumData = (await import('./fixtures/curriculum-data.json')).default;
+	const p = alabProgram(curriculumData as CurriculumData)!;
+	const m = modelFor('ALAB', null, null, [], p)!;
+	expect(m).toBeTruthy();
+	expect(m.program.code).toBe('ALAB');
+	expect(m.courses).toHaveLength(20); // RPH-101 survives via the catalog-known-code path
+	// Catalog requisites are in the graph: COE 105 waits on COE 102.
+	const coe105 = m.byCode.get('COE 105')!;
+	expect(coe105.pre).toEqual([['COE 102']]);
+	// Without the override 'ALAB' resolves nothing.
+	expect(modelFor('ALAB')).toBeNull();
+});
+
+test('a plan file for a live program carries curriculumData and validates', async () => {
+	const { alabProgram } = await import('./alab-curriculum.ts');
+	const curriculumData = (await import('./fixtures/curriculum-data.json')).default;
+	const p = alabProgram(curriculumData as CurriculumData)!;
+	const plan = makePlanFile('ALAB', input(), p);
+	expect(plan.program).toBe('ALAB');
+	expect(plan.curriculumData).toBeTruthy();
+	const { checkPlan } = await import('./planner.ts');
+	expect(checkPlan(plan)).toBe('');
+	// Without curriculumData an 'ALAB' plan is rejected.
+	expect(checkPlan({ ...plan, curriculumData: undefined })).toContain("doesn't have yet");
+	// And a static plan still works.
+	expect(checkPlan(makePlanFile('BSCS', input()))).toBe('');
+});
+

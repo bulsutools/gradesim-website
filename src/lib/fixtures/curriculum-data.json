@@ -1,0 +1,354 @@
+{
+ "program": {
+  "id": 520,
+  "code": "BSCpE (Revised 2024)",
+  "name": "Bachelor of Science in Computer Engineering",
+  "effective_academic_year": "2024-2025"
+ },
+ "student": {
+  "year_level": 3,
+  "academic_status": "regular"
+ },
+ "blocks": [
+  {
+   "year_level": 1,
+   "term_number": 1,
+   "subjects": [
+    {
+     "code": "MMW 101",
+     "title": "Mathematics in the Modern World",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "UTS 101",
+     "title": "Understanding the Self",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "PAL 101",
+     "title": "Panitikan at Lipunan",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "COE 100",
+     "title": "Mathematics for Engineers",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "COE 101",
+     "title": "Introduction to Engineering",
+     "units": 1,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": false,
+     "offered_as": []
+    },
+    {
+     "code": "COE 103",
+     "title": "Chemistry for Engineers - Lecture",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "COE 103L",
+     "title": "Chemistry for Engineers - Laboratory",
+     "units": 1,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [
+      {
+       "code": "COE 103"
+      }
+     ],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "PE 10",
+     "title": "PATHFit 1",
+     "units": 2,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": false,
+     "offered_as": []
+    }
+   ]
+  },
+  {
+   "year_level": 1,
+   "term_number": 2,
+   "subjects": [
+    {
+     "code": "COE 104",
+     "title": "Calculus 2",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "COE 105",
+     "title": "Physics for Engineers - Lecture",
+     "units": 3,
+     "is_elective": false,
+     "status": "pending",
+     "prerequisites": [
+      {
+       "code": "COE 102",
+       "passed": true
+      }
+     ],
+     "corequisites": [
+      {
+       "code": "COE 104"
+      }
+     ],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "COE 105L",
+     "title": "Physics for Engineers - Laboratory",
+     "units": 1,
+     "is_elective": false,
+     "status": "pending",
+     "prerequisites": [
+      {
+       "code": "COE 102",
+       "passed": true
+      }
+     ],
+     "corequisites": [
+      {
+       "code": "COE 104"
+      }
+     ],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "CPE 103",
+     "title": "Computer Engineering as a Discipline",
+     "units": 1,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [
+      {
+       "code": "COE 101",
+       "passed": true
+      }
+     ],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "CPE 104L",
+     "title": "Programming Logic and Design",
+     "units": 2,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "PE 11",
+     "title": "PATHFit 2",
+     "units": 2,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [
+      {
+       "code": "PE 10",
+       "passed": true
+      }
+     ],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "NSTP 11",
+     "title": "National Service Training Program 2",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [
+      {
+       "code": "NSTP 10",
+       "passed": true
+      }
+     ],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "AE 101",
+     "title": "Academic English",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "CPE 105L",
+     "title": "Computer Hardware Fundamentals",
+     "units": 1,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": []
+    },
+    {
+     "code": "RPH-101",
+     "title": "Readings in the Philippine History",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": [
+      "RPH 101"
+     ]
+    },
+    {
+     "code": "STS 101",
+     "title": "Science, Technology and Society",
+     "units": 3,
+     "is_elective": false,
+     "status": "passed",
+     "prerequisites": [],
+     "corequisites": [],
+     "offered_this_term": true,
+     "offered_as": [
+      "STS 101"
+     ]
+    }
+   ]
+  },
+  {
+   "year_level": 3,
+   "term_number": 3,
+   "subjects": [
+    {
+     "code": "OJT CPE",
+     "title": "Midyear On-the-Job Training (250 hours)",
+     "units": 5,
+     "is_elective": false,
+     "status": "not_taken",
+     "prerequisites": [
+      {
+       "code": "CPE 210*",
+       "passed": true
+      },
+      {
+       "code": "CPE 307",
+       "passed": false
+      },
+      {
+       "code": "CPE 314",
+       "passed": false
+      },
+      {
+       "code": "CPE 208",
+       "passed": true
+      },
+      {
+       "code": "CPE 209L",
+       "passed": true
+      },
+      {
+       "code": "CPE 209",
+       "passed": true
+      },
+      {
+       "code": "CPE 316",
+       "passed": false
+      },
+      {
+       "code": "CPE 312L",
+       "passed": false
+      },
+      {
+       "code": "CPE 313L",
+       "passed": false
+      },
+      {
+       "code": "CPE 311L",
+       "passed": false
+      },
+      {
+       "code": "CPE 310",
+       "passed": false
+      },
+      {
+       "code": "CPE 309L",
+       "passed": false
+      },
+      {
+       "code": "CPE 309",
+       "passed": false
+      },
+      {
+       "code": "CPE 308L",
+       "passed": false
+      },
+      {
+       "code": "CPE 308",
+       "passed": false
+      }
+     ],
+     "corequisites": [],
+     "offered_this_term": false,
+     "offered_as": []
+    }
+   ]
+  }
+ ]
+}

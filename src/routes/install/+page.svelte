@@ -25,8 +25,16 @@
 		The extension reads your grades when you open ALAB SMS. It's free and open source, and it keeps everything on your device.
 	</PageHead>
 
-	<p class="muted">The ALAB GradeSim extension isn't in the stores yet. Until it is, enter your grades by hand on
+	<p class="muted">Get the extension for your browser. On a phone, or before the store listing is live, enter your grades by hand on
 		<a href={resolve('/')}>GradeSim</a> or use the phone bookmark below.</p>
+
+	<section class="prose steps">
+		<h2>Install</h2>
+		<ul>
+			<li><a href="https://addons.mozilla.org/en-US/firefox/addon/alab-gradesim/" rel="noopener" target="_blank">Firefox Add-ons</a></li>
+		</ul>
+		<p class="muted">Chrome Web Store and Edge Add-ons listings are coming soon.</p>
+	</section>
 
 	<section class="prose steps">
 		<h2>After installing</h2>
