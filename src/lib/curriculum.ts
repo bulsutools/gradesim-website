@@ -3,6 +3,7 @@
 // here every helper takes the program explicitly.
 
 import { UPLB_CATALOG } from './catalog.ts';
+import bulsuProgramsJson from './data/programs-bulsu.json';
 import programsJson from './data/programs.json';
 import type { CatalogEntry, ChecklistCourse } from './scheduler.ts';
 
@@ -35,6 +36,8 @@ export interface Program {
 	name: string;
 	college: string;
 	collegeName: string;
+	/** BulSU campus the program sits on; absent means the main campus. */
+	campus?: string;
 	available: boolean;
 	totalUnitsRequired?: number;
 	geCoursesRequired?: number;
@@ -45,16 +48,31 @@ export interface Program {
 	specializations?: Record<string, Specialization>;
 	majorCourses: ChecklistCourse[];
 	requiredCodes?: string[];
+	/** Built from live ALAB SMS curriculumData; not in PROGRAMS/ALL_PROGRAMS. */
+	live?: boolean;
+	/** The curriculum code ALAB SMS reported (e.g. "BSCpE (Revised 2024)"). */
+	curriculumCode?: string;
+	/** A per-student catalog (live programs) replacing UPLB_CATALOG for this program. */
+	catalog?: Record<string, CatalogEntry>;
+	/** The raw ALAB SMS curriculum this program was built from; plan files embed it. */
+	curriculumData?: unknown;
 }
 
 export const UPLB_PROGRAMS = programsJson as unknown as Record<string, Program>;
+export const BULSU_PROGRAMS = bulsuProgramsJson as unknown as Record<string, Program>;
 
 /**
- * Programs the app offers. BulSU curricula aren't in GradeSim yet, so this is
- * empty: the picker shows nothing and the planner says it has no checklist.
- * UPLB_PROGRAMS stays for the test suite and the planner's plan-file checks.
+ * Programs the app offers. BulSU curricula come from ALAB SMS program data
+ * (see data/programs-bulsu.json); UPLB_PROGRAMS stays for the test suite and
+ * the planner's plan-file checks.
  */
-export const PROGRAMS: Record<string, Program> = {};
+export const PROGRAMS: Record<string, Program> = { ...BULSU_PROGRAMS };
+
+/**
+ * Every program code the app knows: the BulSU catalog plus the UPLB set kept
+ * for old plan files and tests. BulSU codes win on a collision.
+ */
+export const ALL_PROGRAMS: Record<string, Program> = { ...UPLB_PROGRAMS, ...PROGRAMS };
 
 /** Stands in when no program is picked, so the UI can say "no checklist yet". */
 export const PLACEHOLDER_PROGRAM: Program = {
@@ -69,6 +87,8 @@ export const PLACEHOLDER_PROGRAM: Program = {
 export const DEFAULT_PROGRAM = '';
 
 export const COLLEGES: Record<string, string> = {
+	// UPLB colleges, kept so old plan files still resolve names. No BulSU code
+	// below collides with a different UPLB college name.
 	CAS: 'College of Arts and Sciences',
 	CAFS: 'College of Agriculture and Food Science',
 	CDC: 'College of Development Communication',
@@ -76,8 +96,33 @@ export const COLLEGES: Record<string, string> = {
 	CEM: 'College of Economics and Management',
 	CFNR: 'College of Forestry and Natural Resources',
 	CHE: 'College of Human Ecology',
-	CVM: 'College of Veterinary Medicine'
+	CVM: 'College of Veterinary Medicine',
+	// BulSU main-campus colleges, in picker order.
+	CAFA: 'College of Architecture and Fine Arts',
+	CAL: 'College of Arts and Letters',
+	CBEA: 'College of Business Education and Accountancy',
+	CCJE: 'College of Criminal Justice Education',
+	CHTM: 'College of Hospitality and Tourism Management',
+	CICT: 'College of Information and Communications Technology',
+	CIT: 'College of Industrial Technology',
+	CLAW: 'College of Law',
+	CN: 'College of Nursing',
+	COE: 'College of Engineering',
+	CPTED: 'College of Professional Teacher Education',
+	CS: 'College of Science',
+	CSER: 'College of Sports, Exercise and Recreation',
+	CSSP: 'College of Social Sciences and Philosophy',
+	GS: 'Graduate School',
+	// BulSU external campuses, after every main college so pickers list main first.
+	BUSTOS: 'Bustos Campus',
+	MEN: 'Meneses Campus',
+	SAR: 'Sarmiento Campus',
+	HAG: 'Hagonoy Campus',
+	SRC: 'San Rafael Campus'
 };
+
+/** College codes that are BulSU external campuses, not real colleges. */
+export const BULSU_CAMPUS_CODES = new Set(['BUSTOS', 'MEN', 'SAR', 'HAG', 'SRC']);
 
 /** Programs grouped by college, names sorted, for the program picker. Programs with available false show as coming soon. */
 export function programsByCollege(): { college: string; name: string; programs: Program[] }[] {
@@ -121,8 +166,10 @@ export function normalizeCourseCode(code: unknown): string {
 
 export function isNonGwaCourseCode(courseCode: string): boolean {
 	const code = normalizeCourseCode(courseCode);
-	// Word boundary so PEd and similar majors aren't caught by PE.
-	return NON_GWA_PREFIXES.some((prefix) => new RegExp(`^${prefix}\\b`).test(code));
+	// BulSU writes PE/NSTP codes both ways ("PE 10", "PE13"); the lookahead
+	// catches a digit or dash right after the prefix, \b alone misses "PE13".
+	// PEd and similar majors aren't caught: E isn't followed by space/digit/dash.
+	return NON_GWA_PREFIXES.some((prefix) => new RegExp(`^${prefix}(?=$|[\\s\\d-])`).test(code));
 }
 
 export function isGECourse(courseCode: string, courseTitle?: string): boolean {
@@ -373,17 +420,18 @@ export function countCompletedGE(completedCourses: Done[]): number {
  * prereqShare is the share of named courses with prerequisites from the
  * checklist or the catalog. Under 30% means the plan mostly ignores course order.
  */
-export function getProgramDataQuality(programCode: string, catalog: Record<string, CatalogEntry> = UPLB_CATALOG) {
-	const program = UPLB_PROGRAMS[programCode];
-	if (!program) return { confident: false, prereqShare: 0, reasons: ["This program isn't in GradeSim yet."] };
-	const named = (program.majorCourses || []).filter((c) => !c.genericRequirement);
+export function getProgramDataQuality(programCode: string, catalog?: Record<string, CatalogEntry>, program?: Program) {
+	const p = program ?? ALL_PROGRAMS[programCode];
+	const cat = catalog ?? p?.catalog ?? UPLB_CATALOG;
+	if (!p) return { confident: false, prereqShare: 0, reasons: ["This program isn't in GradeSim yet."] };
+	const named = (p.majorCourses || []).filter((c) => !c.genericRequirement);
 	const withPrereqs = named.filter((c) => {
-		const entry = catalog[normalizeCourseCode(c.code)];
+		const entry = cat[normalizeCourseCode(c.code)];
 		return (c.prereqs || []).length > 0 || !!(entry && (entry.pre || entry.co || entry.standing));
 	});
 	const prereqShare = named.length ? withPrereqs.length / named.length : 0;
 	const reasons: string[] = [];
-	if (!program.available) reasons.push('The checklist for this program is incomplete, so the plan may miss courses.');
+	if (!p.available) reasons.push('The checklist for this program is incomplete, so the plan may miss courses.');
 	if (prereqShare < 0.3)
 		reasons.push(
 			`Only ${Math.round(prereqShare * 100)}% of courses have known prerequisites, so the plan may put courses in the wrong order.`

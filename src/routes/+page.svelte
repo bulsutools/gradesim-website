@@ -3,7 +3,7 @@
 	import { app } from '#lib/app.svelte.ts';
 	import { getExtensionGrades, probeExtension } from '#lib/bridge.ts';
 	import { unpackHash } from '#lib/link.ts';
-	import { PROGRAMS, UPLB_PROGRAMS } from '#lib/curriculum.ts';
+	import { ALL_PROGRAMS, PROGRAMS } from '#lib/curriculum.ts';
 	import { parseBackup, parseImport } from '#lib/importers.ts';
 	import { absLabel, absOfAmisTerm, takeCourses } from '#lib/planner.ts';
 	import Seo from '#lib/components/Seo.svelte';
@@ -161,8 +161,8 @@
 			return;
 		}
 		const plan = result.plan;
-		if (plan.program !== app.s.selectedProgram && app.hasData) {
-			const name = UPLB_PROGRAMS[plan.program].name;
+		if (plan.program !== app.program.code && app.hasData) {
+			const name = plan.program === 'ALAB' ? 'your ALAB SMS curriculum' : ALL_PROGRAMS[plan.program]?.name || plan.program;
 			if (!confirm(`This plan is for ${name}. Switch to ${name} and load it? Your current planner marks and moves are replaced.`)) return;
 		}
 		app.applyPlan(plan);

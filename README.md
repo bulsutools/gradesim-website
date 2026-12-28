@@ -1,6 +1,6 @@
 # ALAB GradeSim web app
 
-The web app at [gradesim.bulsu.tools](https://gradesim.bulsu.tools): a BulSU GWA calculator, Latin honors simulator and course planner that runs entirely in the browser. It is the companion to the GradeSim browser extension, which reads grades from ALAB SMS. The extension isn't published yet.
+The web app at [gradesim.bulsu.tools](https://gradesim.bulsu.tools): a BulSU GWA calculator, Latin honors simulator and course planner that runs entirely in the browser. It is the companion to the GradeSim browser extension, which reads grades from ALAB SMS. The extension is published on [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/alab-gradesim/); Chrome and Edge listings are pending.
 
 Built with SvelteKit (Svelte 5, TypeScript) and prerendered to static files, plus one Cloudflare Pages Function for checklist fixes. Grades are kept in the browser's local storage under the `gradesim:v1` key and never sent anywhere.
 

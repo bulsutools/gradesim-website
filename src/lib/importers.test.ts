@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
 import backup from './fixtures/backup.json';
+import curriculumData from './fixtures/curriculum-data.json';
+import { BULSU_PROGRAMS } from './curriculum.ts';
 import { addCourse, makeBackup, parseImport, removeCourse, setGrade } from './importers.ts';
 import { parseAMISData, type GradesData } from './grades.ts';
 import { makePlanFile } from './planner.ts';
@@ -31,6 +33,53 @@ test('round-trips its own backup', () => {
 		kind: 'grades',
 		patch: { selectedProgram: 'BSBIO', excludedCourses: ['3'], substitutions: { 'MATH 27': 'STAT 101' }, removals: { '1251:MATH 27': 'pass' }, selectedSpecializations: { BSAAE: 'amp' } }
 	});
+});
+
+test('a BulSU program code survives a backup round-trip', () => {
+	// Any catalog code works: prefer a coming-soon one, fall back to the only
+	// available program while the catalog is still being generated. Found by
+	// name so the BSCpE rename doesn't break this.
+	const flagship = Object.values(BULSU_PROGRAMS).find((p) => p.available);
+	const code =
+		Object.keys(BULSU_PROGRAMS).find((c) => !BULSU_PROGRAMS[c].available) ?? flagship?.code;
+	expect(code).toBeTruthy();
+	const file = makeBackup({
+		gradesData: backup.gradesData as GradesData,
+		selectedProgram: code!,
+		excludedCourses: [],
+		substitutions: {}
+	});
+	const r = parseImport(JSON.stringify(file));
+	expect(r).toMatchObject({ kind: 'grades', patch: { selectedProgram: code } });
+});
+
+test('a backup carrying curriculumData marks a live import and round-trips it', () => {
+	const withCurriculum = { ...backup, curriculumData };
+	const r = parseImport(JSON.stringify(withCurriculum));
+	expect(r.kind).toBe('grades');
+	if (r.kind !== 'grades') return;
+	expect(r.patch.curriculumData).toEqual(curriculumData);
+	// selectedProgram stays whatever static pick the backup named; the live
+	// program is derived from curriculumData, not stored as 'ALAB'.
+	expect(r.patch.selectedProgram).toBe('BSCS');
+
+	const file = makeBackup({
+		gradesData: backup.gradesData as GradesData,
+		selectedProgram: 'BSCS',
+		excludedCourses: [],
+		substitutions: {},
+		curriculumData
+	});
+	expect(file.curriculumData).toEqual(curriculumData);
+	const back = parseImport(JSON.stringify(file));
+	expect(back.kind === 'grades' && back.patch.curriculumData).toEqual(curriculumData);
+});
+
+test('curriculumData that does not parse is ignored, not fatal', () => {
+	const r = parseImport(JSON.stringify({ ...backup, curriculumData: { blocks: [] } }));
+	expect(r.kind).toBe('grades');
+	if (r.kind !== 'grades') return;
+	expect(r.patch.curriculumData).toBeUndefined();
 });
 
 test('a backup carries the track, the plan and when ALAB SMS was read', () => {
@@ -67,6 +116,11 @@ test('reads a saved plan and refuses a damaged one', () => {
 	expect(parseImport(JSON.stringify(plan))).toMatchObject({ kind: 'plan', plan: { program: 'BSCS' } });
 	expect(parseImport(JSON.stringify({ ...plan, plannerOptions: { cap: 30 } }))).toMatchObject({ kind: 'error', message: expect.stringContaining('damaged') });
 	expect(parseImport(JSON.stringify({ ...plan, program: 'NOPE' }))).toMatchObject({ kind: 'error', message: expect.stringContaining("doesn't have yet") });
+	// A BulSU program code is a valid plan program too. Found by name so the
+	// BSCpE rename doesn't break this, and not UPLB's BSCE (Civil Engineering).
+	const bulsu = Object.values(BULSU_PROGRAMS).find((p) => p.majorCourses.length > 0)?.code ?? 'BSCpE';
+	const bulsuPlan = { ...plan, program: bulsu };
+	expect(parseImport(JSON.stringify(bulsuPlan))).toMatchObject({ kind: 'plan', plan: { program: bulsu } });
 	expect(parseImport(JSON.stringify({ ...plan, version: 2 }))).toMatchObject({ kind: 'error', message: expect.stringContaining('newer') });
 });
 
