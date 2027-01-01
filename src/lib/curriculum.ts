@@ -52,6 +52,10 @@ export interface Program {
 	live?: boolean;
 	/** The curriculum code ALAB SMS reported (e.g. "BSCpE (Revised 2024)"). */
 	curriculumCode?: string;
+	/** ALAB SMS program code from /api/v1/academic/programs (main campus so far). */
+	alabCode?: string;
+	/** ALAB SMS numeric program id from the same endpoint. */
+	alabProgramId?: number;
 	/** A per-student catalog (live programs) replacing UPLB_CATALOG for this program. */
 	catalog?: Record<string, CatalogEntry>;
 	/** The raw ALAB SMS curriculum this program was built from; plan files embed it. */

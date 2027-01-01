@@ -20,6 +20,7 @@ mixed-case BulSU/CHED convention students recognize (`BSCpE`, `BSCE`, `BLIS`).
   `/enrollment/me` `settings.campus_windows`: `BC-` (Bustos), `MC-` (Meneses),
   `SC-` (Sarmiento), `HC-` (Hagonoy), `SRC-` (San Rafael). Main campus has no
   prefix.
+- **ALAB mapping (2027-01-02):** 76 of 79 main-campus entries now carry `alabCode` + `alabProgramId` taken from the real `academic/programs?campus_id=1` HAR capture (`/home/kaoru/alabsms`). Unmapped main entries: `BSBA-ECO`, `BSBA-FM` (ALAB only exposes general `BSBA`/`BSBA (CBA)`/`BSBA-MM`), and `BIT-ELEC` (no electrical code in ALAB's CIT list). External-campus entries remain unmapped until a campus_id=2..6 capture exists. `BSCpE` also carries `curriculumCode: "BSCpE (Revised 2024)"` from the real student curriculum.
 - **Program codes are provisional** until verified per-program against ALAB SMS.
   Entries marked provisional in the remap spec: `BSMEE`, `BS-ENT`, `BALM`,
   `BS-CRIM`, `BSIS`, `BSBio`, `BSEnvSci`, `BSMath-*`, `BSES-FC`, `BSES-FM`,
