@@ -25,7 +25,7 @@ npm run test:e2e   # Playwright against the built site
 
 - `src/routes/+page.svelte` is the app (Grades, What if, Planner, Wrapped). `about`, `install`, `privacy` and `terms` are the pages around it.
 - `src/lib/*.ts` holds the logic ported from the extension as pure functions: `scheduler.ts`, `curriculum.ts`, `catalog.ts`, `grades.ts`, `planner.ts`, `requirements.ts`, `xlsx.ts`, `wrapped.ts`, and `importers.ts` for backups, plan files and manual entry.
-- `src/lib/data/*.json` still holds the upstream UPLB curricula, kept for the test suite. `PROGRAMS` in `curriculum.ts` is the list the app offers, and it's empty until BulSU curricula are added.
+- `src/lib/data/programs.json` and `catalog.json` still hold the upstream UPLB curricula/catalog, kept for the test suite and old plan files. `PROGRAMS` in `curriculum.ts` is the BulSU catalog from `src/lib/data/programs-bulsu.json` (142 entries; only `BSCpE` has a checklist so far).
 - `src/lib/bridge.ts` asks an installed extension for its grades (externally_connectable on Chromium browsers, a window message answered by a content script on Firefox).
 - `src/service-worker/` precaches the build so the app works offline.
 - `functions/api/fix.ts` is the one server function, a Cloudflare Pages Function. It files a student's checklist fix as an issue on `bulsutools/gradesim-website`, and it answers 503 until `GRADESIM_FIX_TOKEN` is set as a Pages environment variable, so the app opens a prefilled GitHub issue instead.

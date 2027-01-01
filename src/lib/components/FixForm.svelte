@@ -45,7 +45,7 @@
 <form class="pl-fix" onsubmit={save}>
 	<p><strong>{course ? `Fix ${course.code}` : 'Add a missing course'}</strong></p>
 	{#if !course}
-		<label class="field">Course code<input class="input" bind:value={code} placeholder="CMSC 123" required /></label>
+		<label class="field">Course code<input class="input" bind:value={code} placeholder="CPE 307" required /></label>
 		<label class="field">Title<input class="input" bind:value={title} maxlength="120" required /></label>
 	{/if}
 	<label class="field">Units<input class="input" type="number" min="1" max="12" bind:value={units} required /></label>

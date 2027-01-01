@@ -99,7 +99,8 @@
 	{#each groups as g, i (g.key)}
 		{@const group = groupGWA(g.courses, app.excluded)}
 		{@const gwa = group.gwa}
-		{@const scholar = g.courses.some((c) => holds.has(c.termKey)) ? null : scholarFor(group)}
+		{@const termCourses = app.courses.filter((c) => c.termKey === g.key)}
+		{@const scholar = holds.has(g.key) ? null : scholarFor(group, termCourses)}
 		<details class="group" open={editing || i === 0} aria-label={g.label} role="region">
 			<summary>
 				<Icon name="chevron" size={16} />
@@ -121,7 +122,7 @@
 							{#if !editing && parseFloat(raw) === 4}
 								{@const key = removalKey(c.termKey, c.code)}
 								<select class="select removal" aria-label="Removal exam result for {c.code}" value={app.s.removals[key] ?? ''} onchange={(e) => app.setRemoval(key, e.currentTarget.value)}>
-									<option value="">Not removed yet, 5.00 after a year</option>
+									<option value="">Not removed yet (resolve within 2 weeks, else 5.00)</option>
 									<option value="pass">Passed removal, 3.00</option>
 									<option value="fail">Failed removal, 5.00</option>
 								</select>

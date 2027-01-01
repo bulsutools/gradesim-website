@@ -120,18 +120,26 @@ test('honors: Latin honors only, none with zero graded units', () => {
 	expect(honorFor(1.45, 30)?.name).toBe('Magna cum laude');
 	expect(honorFor(1.75, 30)?.name).toBe('Cum laude');
 	expect(honorFor(2, 30)).toBeNull();
+	const row = (code: string, grade: string): Course => ({ id: code, termKey: '1251', termLabel: '', ay: '', code, title: '', units: 3, grade });
+	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', '2.00')])?.name).toBe('Summa cum laude');
+	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', '2.25')])).toBeNull();
+	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', 'FDA')])).toBeNull();
+	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', 'INC')])).toBeNull();
 });
 
-test('scholars need 15 units and no 5.00, 4.00 or INC that term', () => {
-	const ok = { gwa: 1.45, totalUnits: 15, hasFailOrInc: false };
-	expect(scholarFor(ok)).toBe('University Scholar');
-	expect(scholarFor({ ...ok, gwa: 1.5 })).toBe('College Scholar');
+test('BulSU scholar lists need 15 units, no failing/INC and no grade lower than 2.00', () => {
+	const ok = { gwa: 1.2, totalUnits: 15, hasFailOrInc: false, hasGradeAboveTwo: false };
+	expect(scholarFor(ok)).toBe("President's List");
+	expect(scholarFor({ ...ok, gwa: 1.5 })).toBe("Dean's List");
+	expect(scholarFor({ ...ok, gwa: 1.21 })).toBe("Dean's List");
 	expect(scholarFor({ ...ok, gwa: 1.9 })).toBeNull();
 	expect(scholarFor({ ...ok, totalUnits: 12 })).toBeNull();
 	expect(scholarFor({ ...ok, hasFailOrInc: true })).toBeNull();
+	expect(scholarFor({ ...ok, hasGradeAboveTwo: true })).toBeNull();
 	const row = (code: string, grade: string, units = 3): Course => ({ id: code, termKey: '1251', termLabel: '', ay: '', code, title: '', units, grade });
 	const term = [row('CMSC 12', '1.00'), row('CMSC 21', '1.00'), row('CMSC 22', '1.00'), row('MATH 27', '1.00'), row('ECON 11', '1.00')];
-	expect(scholarFor(groupGWA(term))).toBe('University Scholar');
+	expect(scholarFor(groupGWA(term), term)).toBe("President's List");
+	expect(scholarFor(groupGWA([...term, row('STS 1', '2.25')]), [...term, row('STS 1', '2.25')])).toBeNull();
 	expect(groupGWA([...term, row('STS 1', 'INC')]).hasFailOrInc).toBe(true);
 	expect(groupGWA([...term, row('ARTS 1', '4.00')]).hasFailOrInc).toBe(true);
 });
@@ -189,14 +197,28 @@ test('a sem under 15 academic units shows up for Latin honors, but not a midyear
 	expect(lightSems(courses)).toEqual([{ label: '2nd sem AY 2024-25', abs: termKeyToAbs('1242'), units: 12 }]);
 });
 
-test('scholastic standing follows the share of units below 3.00 in the latest regular sem', () => {
+test('scholastic standing follows BulSU Academic Delinquency (failing-subject counts)', () => {
 	const c = (termKey: string, code: string, units: number, grade: string): Course => ({ id: `${termKey}${code}`, termKey, termLabel: termName(termKey), ay: '', code, title: '', units, grade });
-	const sem = (termKey: string, low: number, grades = 5) => Array.from({ length: grades }, (_, i) => c(termKey, `X ${i}`, 3, i < low ? '5.00' : '2.00'));
+	const sem = (termKey: string, failed: number, total = 5) => Array.from({ length: total }, (_, i) => c(termKey, `X ${i}`, 3, i < failed ? '5.00' : '2.00'));
 	expect(standingFor(sem('1251', 0))).toBeNull();
-	expect(standingFor(sem('1251', 2))?.level).toBe('warning');
-	expect(standingFor(sem('1251', 3))?.level).toBe('probation');
-	expect(standingFor(sem('1251', 4))?.level).toBe('dropped');
-	expect(standingFor(sem('1251', 5))?.level).toBe('barred');
-	expect(standingFor([...sem('1242', 3), ...sem('1251', 3)])?.level).toBe('dropped');
-	expect(standingFor([...sem('1251', 3), c('1253', 'M 1', 3, '2.00'), c('1251', 'HK 12', 2, '5.00'), c('1251', 'Y 1', 3, 'INC')])).toMatchObject({ level: 'probation', low: 9, units: 15 });
+	expect(standingFor(sem('1251', 1))?.level).toBe('warning');
+	expect(standingFor(sem('1251', 2))?.level).toBe('restricted');
+	expect(standingFor(sem('1251', 3, 8))?.level).toBe('probation');
+	expect(standingFor(sem('1251', 3, 5))?.level).toBe('dropped');
+	expect(standingFor(sem('1251', 4, 5))?.level).toBe('barred');
+	expect(standingFor(sem('1251', 5, 5))?.level).toBe('barred');
+	expect(standingFor([...sem('1242', 3, 8), ...sem('1251', 2, 5)])?.level).toBe('dropped');
+	expect(standingFor([...sem('1242', 3, 8), ...sem('1251', 3, 5)])?.level).toBe('barred');
+	// midyear is ignored; 4.00 and INC are unresolved; DRP counts as dropped; FDA/UD count as failed
+	const mixed = [
+		...sem('1251', 0),
+		c('1251', 'A 1', 3, '4.00'),
+		c('1251', 'A 2', 3, 'INC'),
+		c('1251', 'A 3', 3, 'DRP'),
+		c('1253', 'M 1', 3, '5.00'),
+		c('1253', 'M 2', 3, '5.00')
+	];
+	expect(standingFor(mixed)?.level).toBe('warning');
+	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'FDA')])?.level).toBe('warning');
+	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'UD')])?.level).toBe('warning');
 });

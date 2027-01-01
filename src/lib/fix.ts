@@ -34,7 +34,7 @@ export function validateFix(raw: unknown): ChecklistFix | string {
 	const kind = r.kind;
 	if (kind !== 'edit' && kind !== 'add' && kind !== 'remove') return 'Pick what to change.';
 	const fix: ChecklistFix = { kind, code: code(r.code) };
-	if (!CODE.test(fix.code)) return 'Write the course code like CMSC 123.';
+	if (!CODE.test(fix.code)) return 'Write the course code like CPE 307.';
 	const note = text(r.note, 300);
 	if (note) fix.note = note;
 	if (kind === 'remove') return fix;

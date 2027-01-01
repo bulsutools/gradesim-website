@@ -45,7 +45,7 @@
 		e.preventDefault();
 		const c = norm(code);
 		if (!/^[A-Z]{2,8} ?\d{1,3}(\.\d{1,2})?[A-Z]?$/.test(c) && !byCode.has(c)) {
-			error = 'Enter a course code like CMSC 12 or MATH 27.';
+			error = 'Enter a course code like MMW 101 or CPE 307.';
 			return;
 		}
 		if (!(units >= 0 && units <= 12)) {
@@ -96,7 +96,7 @@
 				autocomplete="off"
 				autocapitalize="characters"
 				spellcheck="false"
-				placeholder="CMSC 12"
+				placeholder="MMW 101"
 				required
 			/>
 		</div>

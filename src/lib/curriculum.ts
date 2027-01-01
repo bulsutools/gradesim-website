@@ -139,6 +139,20 @@ export function programsByCollege(): { college: string; name: string; programs: 
 
 const NON_GWA_PREFIXES = ['NSTP', 'HK', 'PE'];
 const KNOWN_GE_CODES = new Set([
+	// BulSU general education codes
+	'MMW 101',
+	'UTS 101',
+	'PAL 101',
+	'TCW 101',
+	'AAP 101',
+	'SSP 101D',
+	'SSP 101D*',
+	'RLW 101',
+	'ETH 101',
+	'PCM 101',
+	'STS 101',
+	'RPH-101',
+	// Upstream UPLB GE codes (kept for UPLB test fixtures/plan files)
 	'ARTS 1',
 	'COMM 10',
 	'ETHICS 1',
@@ -422,7 +436,7 @@ export function countCompletedGE(completedCourses: Done[]): number {
  */
 export function getProgramDataQuality(programCode: string, catalog?: Record<string, CatalogEntry>, program?: Program) {
 	const p = program ?? ALL_PROGRAMS[programCode];
-	const cat = catalog ?? p?.catalog ?? UPLB_CATALOG;
+	const cat = catalog ?? p?.catalog ?? (p && UPLB_PROGRAMS[p.code] ? UPLB_CATALOG : {});
 	if (!p) return { confident: false, prereqShare: 0, reasons: ["This program isn't in GradeSim yet."] };
 	const named = (p.majorCourses || []).filter((c) => !c.genericRequirement);
 	const withPrereqs = named.filter((c) => {
