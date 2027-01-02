@@ -5,7 +5,6 @@
 	import { formatGrade, groupGWA, substituteOptions, termKeyToAbs } from '#lib/grades.ts';
 	import { parseImport } from '#lib/importers.ts';
 	import { packLink } from '#lib/link.ts';
-	import { UPLB_CATALOG } from '#lib/catalog.ts';
 	import { ALL_PROGRAMS, getProgramDataQuality, isNonGwaCourseCode } from '#lib/curriculum.ts';
 	import {
 		absLabel,
@@ -438,7 +437,7 @@
 				<h4>Take one of these</h4>
 				<ul class="pl-reqs">
 					{#each c.options as o (o)}
-						<li><strong>{o}</strong> {UPLB_CATALOG[o]?.title.replace(/\.$/, '') ?? ''}{view.passed.has(o) ? ', passed' : ''}</li>
+						<li><strong>{o}</strong> {app.program.catalog?.[o]?.title.replace(/\.$/, '') ?? ''}{view.passed.has(o) ? ', passed' : ''}</li>
 					{/each}
 				</ul>
 			{/if}

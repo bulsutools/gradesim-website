@@ -1,7 +1,7 @@
 // Seeded random cases, each checked against a plain reference written from the rule and not from the code.
 import { expect, test } from 'vitest';
 import { UPLB_PROGRAMS } from './curriculum.ts';
-import { calculateGWA, honorFor, lightSems, parseAMISData, type GradesData } from './grades.ts';
+import { calculateGWA, honorFor, lightSems, parseAMISData, type Course, type GradesData } from './grades.ts';
 import { compute, DEFAULT_PLANNER_OPTIONS, modelFor, type PlannerOptions } from './planner.ts';
 import { gwaOutlook } from './requirements.ts';
 import { scheduleEarliest, type PlanCourse, type ScheduleOptions, type ScheduleResult, type Sem } from './scheduler.ts';
@@ -98,6 +98,10 @@ function refHonor(gwa: number) {
 	return null;
 }
 
+function hasLowGrade(courses: Course[]) {
+	return courses.some((c) => c.grade === 'INC' || c.grade === 'UD' || c.grade === 'FDA' || (Number(c.grade) > 2 && Number(c.grade) <= 5));
+}
+
 function refLightSems(rows: Row[]) {
 	const load = new Map<string, number>();
 	for (const row of rows) {
@@ -112,8 +116,9 @@ test('Latin honors and light sems match the reference on random grade records', 
 		const { rows, data } = record(r);
 		const courses = parseAMISData(data);
 		const { gwa, totalUnits } = calculateGWA(courses);
-		const honor = honorFor(gwa, totalUnits)?.key ?? null;
-		if (honor !== refHonor(refGwa(rows, new Set()).gwa)) return `honor ${honor}, reference ${refHonor(refGwa(rows, new Set()).gwa)}`;
+		const honor = honorFor(gwa, totalUnits, courses)?.key ?? null;
+		const wantHonor = hasLowGrade(courses) ? null : refHonor(refGwa(rows, new Set()).gwa);
+		if (honor !== wantHonor) return `honor ${honor}, reference ${wantHonor}`;
 		const light = lightSems(courses).map((s) => s.label);
 		const want = refLightSems(rows).map((term) => courses.find((c) => c.termKey === term)!.termLabel);
 		if (light.join() !== want.join()) return `light sems ${light.join(', ')}, reference ${want.join(', ')}`;

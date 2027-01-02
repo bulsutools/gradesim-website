@@ -19,7 +19,7 @@ export function gradeResult(raw: unknown): Result {
 	const g = (raw == null ? '' : String(raw)).toUpperCase().trim();
 	const n = parseFloat(g);
 	if (g === 'S' || g === 'P' || (n >= 1 && n <= 3)) return 'passed';
-	if (n === 5 || g === 'F' || g === 'U') return 'failed';
+	if (n === 5 || g === 'F' || g === 'U' || g === 'FDA' || g === 'UD') return 'failed';
 	if (!g) return 'nograde';
 	return 'other';
 }

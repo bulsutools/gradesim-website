@@ -2,7 +2,6 @@
 // popup (extension/src/popup.js). The popup mixed math with DOM writes; here the
 // math is pure and the Svelte components render the results.
 
-import { UPLB_CATALOG } from './catalog.ts';
 import { isGECourse, isNonGwaCourseCode, normalizeCourseCode, type Program } from './curriculum.ts';
 
 /* ---------- ALAB SMS grades API shape ---------- */
@@ -91,15 +90,16 @@ export interface Course {
 	includeInGwa?: boolean;
 }
 
-export const NON_NUMERIC_GRADES = ['S', 'U', 'INC', 'DRP', 'W', 'P', 'DFG'];
+export const NON_NUMERIC_GRADES = ['S', 'U', 'INC', 'DRP', 'UD', 'W', 'P', 'DFG'];
 /** NSTP, HK and PE aren't in the GWA. PEd and similar codes are. */
 export const isPrefixExcluded = isNonGwaCourseCode;
 
 export const gradeText = (g: unknown) => String(g ?? '').toUpperCase().trim();
 
-/** Numeric grade between 1 and 5, or null. */
+/** Numeric grade between 1 and 5, or null. ALAB's FDA counts as 5.00. */
 export function numericGrade(g: unknown): number | null {
 	const s = gradeText(g);
+	if (s === 'FDA') return 5;
 	if (NON_NUMERIC_GRADES.includes(s)) return null;
 	const n = parseFloat(s);
 	return Number.isNaN(n) || n < 1 || n > 5 ? null : n;
@@ -217,22 +217,24 @@ export function calculateGWA(courses: Course[], excludedIds: Set<string> = new S
 	};
 }
 
-/** GWA of one term or year, skipping excluded courses, and whether it has a 5.00, 4.00 or INC. */
+/** GWA of one term or year, skipping excluded courses, and whether it has a 5.00, 4.00, INC, FDA or a grade above 2.00. */
 export function groupGWA(courses: Course[], excludedIds: Set<string> = new Set()) {
 	let weighted = 0;
 	let totalUnits = 0;
 	let hasFailOrInc = false;
+	let hasGradeAboveTwo = false;
 	courses.forEach((c) => {
-		if (excludedIds.has(c.id) || isPrefixExcluded(c.code)) return;
-		if (c.grade === 'INC') hasFailOrInc = true;
+		if (excludedIds.has(c.id)) return;
 		const g = numericGrade(c.grade);
-		if (g == null) return;
-		if (g > 3) hasFailOrInc = true;
-		if (!c.units) return;
+		if (c.grade === 'INC' || c.grade === 'UD' || (g != null && g > 3)) hasFailOrInc = true;
+		if (g != null && g > 2) hasGradeAboveTwo = true;
+		if (c.includeInGwa === false) return;
+		if (isPrefixExcluded(c.code)) return;
+		if (g == null || !c.units) return;
 		weighted += g * c.units;
 		totalUnits += c.units;
 	});
-	return { gwa: totalUnits > 0 ? weighted / totalUnits : 0, totalUnits, hasFailOrInc };
+	return { gwa: totalUnits > 0 ? weighted / totalUnits : 0, totalUnits, hasFailOrInc, hasGradeAboveTwo };
 }
 
 /** Terms with a failing or INC grade in HK or NSTP. Those stay out of the GWA, but a scholar list still needs them passed. */
@@ -269,9 +271,18 @@ export const HONORS = [
 	{ key: 'cum', name: 'Cum laude', max: 1.75 }
 ] as const;
 
-/** The honor track for a GWA. None with zero graded units. */
-export function honorFor(gwa: number, totalUnits: number) {
+/** Any grade that breaks BulSU's "at least 2.00 in all subjects" rule (includes failing/INC/FDA). */
+export function hasGradeBelowHonorFloor(courses: Course[]): boolean {
+	return courses.some((c) => {
+		const g = numericGrade(c.grade);
+		return c.grade === 'INC' || c.grade === 'UD' || (g != null && g > 2);
+	});
+}
+
+/** The honor track for a GWA. None with zero graded units, or a grade lower than 2.00. */
+export function honorFor(gwa: number, totalUnits: number, courses?: Course[]) {
 	if (!totalUnits || !(gwa > 0)) return null;
+	if (courses && hasGradeBelowHonorFloor(courses)) return null;
 	return HONORS.find((h) => gwa <= h.max) ?? null;
 }
 
@@ -289,36 +300,89 @@ export function lightSems(courses: Course[]) {
 }
 
 /**
- * Scholastic standing after the latest regular sem, from the share of academic
- * units with final grades below 3 (BulSU Student Handbook, Scholastic Standing).
- * Midyears, a 4.00 still open for removal, and INC, DRP and W are left out.
+ * Scholastic standing after the latest regular sem, from the BulSU Student
+ * Handbook (Academic Delinquency): counts failing subjects rather than unit
+ * share. 1 failing subject = warning; 2 dropped/failed = can't take requisites
+ * next sem; 3+ but <50% = probation; 50-75% = suggested shift; >75% =
+ * disqualified. A student on probation who fails/drops 2 more is dropped or
+ * disqualified. Midyears and 4.00 still open for removal are left out.
  */
 export function standingFor(courses: Course[]) {
-	const sems = new Map<string, { label: string; abs: number; units: number; low: number }>();
+	const sems = new Map<
+		string,
+		{ label: string; abs: number; total: number; failed: number; dropped: number; hasFinal: boolean }
+	>();
 	courses.forEach((c) => {
 		const abs = termKeyToAbs(c.termKey);
-		const n = numericGrade(c.grade);
-		if (abs == null || abs % 3 === 2 || isPrefixExcluded(c.code) || n == null || n === 4) return;
-		const sem = sems.get(c.termKey) ?? { label: c.termLabel, abs, units: 0, low: 0 };
-		sem.units += c.units || 0;
-		if (n > 3) sem.low += c.units || 0;
+		if (abs == null || abs % 3 === 2) return;
+		const raw = gradeText(c.grade);
+		const g = numericGrade(c.grade);
+		const isDropped = raw === 'DRP' || raw === 'D';
+		const isFailed = raw === 'FDA' || raw === 'UD' || (g != null && g > 3 && g !== 4);
+		const isPassingNumeric = g != null && g <= 3;
+		const isPassingNonNumeric = raw === 'S' || raw === 'P';
+		const hasFinal = isFailed || isDropped || isPassingNumeric || isPassingNonNumeric;
+		const sem =
+			sems.get(c.termKey) ?? { label: c.termLabel, abs, total: 0, failed: 0, dropped: 0, hasFinal: false };
+		sem.total += 1;
+		if (isDropped) sem.dropped += 1;
+		else if (isFailed) sem.failed += 1;
+		if (hasFinal) sem.hasFinal = true;
 		sems.set(c.termKey, sem);
 	});
-	const [last, prev] = [...sems.values()].filter((s) => s.units > 0).sort((a, b) => b.abs - a.abs);
+	const ordered = [...sems.values()]
+		.filter((s) => s.total > 0 && s.hasFinal)
+		.sort((a, b) => a.abs - b.abs);
+	const last = ordered.at(-1);
 	if (!last) return null;
-	const share = (s: typeof last) => s.low / s.units;
-	const onProbation = prev && share(prev) >= 0.5 && share(prev) <= 0.75;
-	const p = share(last);
-	const level: 'warning' | 'probation' | 'dropped' | 'barred' | null =
-		p === 1 ? 'barred' : p > 0.75 || (onProbation && p >= 0.5) ? 'dropped' : p >= 0.5 ? 'probation' : p >= 0.25 ? 'warning' : null;
-	return level ? { ...last, level } : null;
+	const prev = ordered.at(-2);
+	const prevProbation = prev ? prev.failed >= 3 && prev.failed / prev.total < 0.5 : false;
+	const share = last.failed / last.total;
+	const droppedOrFailed = last.failed + last.dropped;
+	let level: 'warning' | 'restricted' | 'probation' | 'dropped' | 'barred' | null = null;
+	let reason:
+		| 'single-fail'
+		| 'two-dropped-failed'
+		| 'probation'
+		| 'share-50-75'
+		| 'share-over-75'
+		| 'probation-escalation'
+		| 'probation-barred'
+		| null = null;
+	if (last.failed > 0 && share > 0.75) {
+		level = 'barred';
+		reason = 'share-over-75';
+	} else if (prevProbation && droppedOrFailed >= 2) {
+		if (share >= 0.5) {
+			level = 'barred';
+			reason = 'probation-barred';
+		} else {
+			level = 'dropped';
+			reason = 'probation-escalation';
+		}
+	} else if (last.failed >= 2 && share >= 0.5) {
+		level = 'dropped';
+		reason = 'share-50-75';
+	} else if (last.failed >= 3) {
+		level = 'probation';
+		reason = 'probation';
+	} else if (droppedOrFailed >= 2) {
+		level = 'restricted';
+		reason = 'two-dropped-failed';
+	} else if (last.failed >= 1) {
+		level = 'warning';
+		reason = 'single-fail';
+	}
+	return level ? { ...last, low: last.failed, units: last.total, level, reason } : null;
 }
 
-/** University or College Scholar for one term. Needs at least 15 academic units and no 5.00, 4.00 or INC. */
-export function scholarFor(group: ReturnType<typeof groupGWA>): string | null {
+/** BulSU Gold Gear lists for one term: President's List 1.00-1.20, Dean's List 1.21-1.75.
+ * Needs >=15 academic units, no failing/INC and no grade lower than 2.00 in any subject. */
+export function scholarFor(group: ReturnType<typeof groupGWA>, termCourses?: Course[]): string | null {
 	if (!(group.gwa > 0) || group.totalUnits < 15 || group.hasFailOrInc) return null;
-	if (group.gwa <= 1.45) return 'University Scholar';
-	if (group.gwa <= 1.75) return 'College Scholar';
+	if (termCourses ? hasGradeBelowHonorFloor(termCourses) : group.hasGradeAboveTwo) return null;
+	if (group.gwa <= 1.2) return "President's List";
+	if (group.gwa <= 1.75) return "Dean's List";
 	return null;
 }
 
@@ -326,7 +390,7 @@ export type GradeTone = 'excellent' | 'good' | 'passing' | 'failed' | 'satisfact
 
 export function gradeTone(grade: string): GradeTone {
 	if (grade === 'S' || grade === 'P') return 'satisfactory';
-	if (grade === 'U' || grade === 'F') return 'failed';
+	if (grade === 'U' || grade === 'F' || grade === 'FDA' || grade === 'UD') return 'failed';
 	const n = numericGrade(grade);
 	if (n == null) return 'other';
 	if (n <= 1.5) return 'excellent';
@@ -336,6 +400,7 @@ export function gradeTone(grade: string): GradeTone {
 }
 
 export const formatGrade = (grade: string) => {
+	if (grade === 'FDA' || grade === 'UD') return grade;
 	const n = numericGrade(grade);
 	return n == null ? grade || 'No grade' : n.toFixed(2);
 };
@@ -364,7 +429,6 @@ export interface CourseOption {
 /** Every course code we know, from the catalog plus the program checklists. */
 export function courseOptions(programs: Program[]): CourseOption[] {
 	const map = new Map<string, CourseOption>();
-	Object.entries(UPLB_CATALOG).forEach(([code, c]) => map.set(code, { code, title: c.title, units: c.units }));
 	programs.forEach((p) =>
 		p.majorCourses.forEach((c) => {
 			const code = up(c.code);

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { app } from '#lib/app.svelte.ts';
 	import { normalizeCourseCode } from '#lib/curriculum.ts';
-	import { calculateGWA, honorFor, lightSems, standingFor } from '#lib/grades.ts';
+	import { calculateGWA, hasGradeBelowHonorFloor, honorFor, lightSems, standingFor } from '#lib/grades.ts';
 	import { modelFor, planTrack } from '#lib/planner.ts';
 	import { amisCourses, surplusElectives } from '#lib/requirements.ts';
 	import Icon from './Icon.svelte';
@@ -21,14 +21,19 @@
 			app.excluded
 		);
 	});
-	const honor = $derived(honorFor(honors.gwa, honors.totalUnits));
+	const honor = $derived(honorFor(honors.gwa, honors.totalUnits, app.courses));
+	const lowGrade = $derived(honors.gwa > 0 && honors.gwa <= 1.75 && hasGradeBelowHonorFloor(app.courses));
+	const unitsShort = $derived(app.program.totalUnitsRequired ? honors.passedUnits < 0.75 * app.program.totalUnitsRequired : false);
 	const light = $derived(honor ? lightSems(app.courses) : []);
 	const standing = $derived(standingFor(app.courses));
-	const STANDING = {
-		warning: "Under BulSU's rules on scholastic standing, that gets a warning from your Dean.",
-		probation: 'That puts you on probation next sem, and your Dean may limit your load. Passing more than half your units next sem lifts it.',
-		dropped: "Under BulSU's rules that can drop you from your college. Talk to your College Secretary about readmission.",
-		barred: "Under BulSU's rules that can bar you from readmission. Talk to your College Secretary soon."
+	const STANDING: Record<string, string> = {
+		'single-fail': 'A failing grade in one subject means a warning from your Dean (BulSU Student Handbook, Academic Delinquency).',
+		'two-dropped-failed': 'Two dropped or failing subjects mean you cannot enroll the requisite subjects next sem.',
+		probation: 'Three or more failing subjects (under 50% of your load) puts you on probation next sem with a reduced load.',
+		'share-50-75': 'Failing 50-75% of your subjects means you may be asked to shift to another course.',
+		'share-over-75': 'Failing more than 75% of your subjects means you may be disqualified from continuing.',
+		'probation-escalation': 'On probation, two dropped or failing subjects mean you may be dropped from your course.',
+		'probation-barred': 'On probation, failing 50% or more of your subjects means you may be disqualified from continuing.'
 	};
 </script>
 
@@ -42,8 +47,14 @@
 	</p>
 	{#if standing}
 		<p class="sub" data-testid="standing">
-			{standing.low} of {standing.units} units in {standing.label} got grades below 3.00. {STANDING[standing.level]}
+			{standing.failed} failed, {standing.dropped} dropped of {standing.total} courses in {standing.label}. {standing.reason ? STANDING[standing.reason] : ''}
 		</p>
+	{/if}
+	{#if lowGrade}
+		<p class="sub" data-testid="honor-grade-floor">Latin honors need at least 2.00 in every course; one of your grades is below that.</p>
+	{/if}
+	{#if unitsShort}
+		<p class="sub" data-testid="honor-units">Latin honors need at least 75% of the program's units completed ({honors.passedUnits} of {app.program.totalUnitsRequired} so far).</p>
 	{/if}
 	{#if light.length}
 		<p class="sub" data-testid="light-sems">

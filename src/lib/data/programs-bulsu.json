@@ -971,7 +971,10 @@
    "STS 101",
    "TCW 101",
    "UTS 101"
-  ]
+  ],
+  "alabCode": "BSCPE",
+  "alabProgramId": 44,
+  "curriculumCode": "BSCpE (Revised 2024)"
  },
  "BFA-VC": {
   "code": "BFA-VC",
@@ -987,7 +990,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BFA",
+  "alabProgramId": 5
  },
  "BLA": {
   "code": "BLA",
@@ -1003,7 +1008,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BLA",
+  "alabProgramId": 50
  },
  "BSArch": {
   "code": "BSArch",
@@ -1019,7 +1026,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSAR",
+  "alabProgramId": 42
  },
  "BAB": {
   "code": "BAB",
@@ -1035,7 +1044,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BAB",
+  "alabProgramId": 9
  },
  "BAJ": {
   "code": "BAJ",
@@ -1051,7 +1062,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BAJ",
+  "alabProgramId": 8
  },
  "BFAPAT": {
   "code": "BFAPAT",
@@ -1067,7 +1080,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BPEA",
+  "alabProgramId": 34
  },
  "BSPW": {
   "code": "BSPW",
@@ -1083,7 +1098,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BA MP",
+  "alabProgramId": 54
  },
  "BSA": {
   "code": "BSA",
@@ -1099,7 +1116,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSA (CBA)",
+  "alabProgramId": 99
  },
  "BSBA-ECO": {
   "code": "BSBA-ECO",
@@ -1147,7 +1166,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSBA-MM",
+  "alabProgramId": 103
  },
  "BS-ENT": {
   "code": "BS-ENT",
@@ -1163,7 +1184,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSE (CBA)",
+  "alabProgramId": 77
  },
  "BALM": {
   "code": "BALM",
@@ -1179,7 +1202,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSLM",
+  "alabProgramId": 10
  },
  "BS-CRIM": {
   "code": "BS-CRIM",
@@ -1195,7 +1220,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSC",
+  "alabProgramId": 4
  },
  "BSHM": {
   "code": "BSHM",
@@ -1211,7 +1238,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSHM",
+  "alabProgramId": 14
  },
  "BSTM": {
   "code": "BSTM",
@@ -1227,7 +1256,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSTM",
+  "alabProgramId": 58
  },
  "BLIS": {
   "code": "BLIS",
@@ -1243,7 +1274,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BLIS",
+  "alabProgramId": 112
  },
  "BSIS": {
   "code": "BSIS",
@@ -1259,7 +1292,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSIS",
+  "alabProgramId": 36
  },
  "BSIT": {
   "code": "BSIT",
@@ -1275,7 +1310,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSIT",
+  "alabProgramId": 19
  },
  "BIT-AUTO": {
   "code": "BIT-AUTO",
@@ -1291,7 +1328,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-AT",
+  "alabProgramId": 25
  },
  "BIT-COM": {
   "code": "BIT-COM",
@@ -1307,7 +1346,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-CT",
+  "alabProgramId": 7
  },
  "BIT-DRAFT": {
   "code": "BIT-DRAFT",
@@ -1323,7 +1364,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-DT",
+  "alabProgramId": 76
  },
  "BIT-ELEC": {
   "code": "BIT-ELEC",
@@ -1355,7 +1398,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-ECT",
+  "alabProgramId": 18
  },
  "BIT-ET": {
   "code": "BIT-ET",
@@ -1371,7 +1416,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-ET",
+  "alabProgramId": 17
  },
  "BIT-FP": {
   "code": "BIT-FP",
@@ -1387,7 +1434,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT FPT",
+  "alabProgramId": 35
  },
  "BIT-HVACR": {
   "code": "BIT-HVACR",
@@ -1403,7 +1452,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-HVAC",
+  "alabProgramId": 15
  },
  "BIT-MECH": {
   "code": "BIT-MECH",
@@ -1419,7 +1470,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-MT",
+  "alabProgramId": 32
  },
  "BIT-MECHT": {
   "code": "BIT-MECHT",
@@ -1435,7 +1488,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-MECHT",
+  "alabProgramId": 21
  },
  "BIT-WELD": {
   "code": "BIT-WELD",
@@ -1451,7 +1506,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BIT-WT",
+  "alabProgramId": 26
  },
  "LL.B": {
   "code": "LL.B",
@@ -1467,7 +1524,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "LAW",
+  "alabProgramId": 373
  },
  "JD": {
   "code": "JD",
@@ -1483,7 +1542,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "JD",
+  "alabProgramId": 141
  },
  "BSN": {
   "code": "BSN",
@@ -1499,7 +1560,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSN",
+  "alabProgramId": 3
  },
  "BSCE": {
   "code": "BSCE",
@@ -1515,7 +1578,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSCE",
+  "alabProgramId": 30
  },
  "BSEE": {
   "code": "BSEE",
@@ -1531,7 +1596,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSEE",
+  "alabProgramId": 27
  },
  "BSECE": {
   "code": "BSECE",
@@ -1547,7 +1614,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSECE",
+  "alabProgramId": 66
  },
  "BSIE": {
   "code": "BSIE",
@@ -1563,7 +1632,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSIE",
+  "alabProgramId": 31
  },
  "BSMfE": {
   "code": "BSMfE",
@@ -1579,7 +1650,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSMFE",
+  "alabProgramId": 23
  },
  "BSME": {
   "code": "BSME",
@@ -1595,7 +1668,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSME",
+  "alabProgramId": 22
  },
  "BSMEE": {
   "code": "BSMEE",
@@ -1611,7 +1686,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSMEE",
+  "alabProgramId": 24
  },
  "BECE": {
   "code": "BECE",
@@ -1627,7 +1704,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BECED",
+  "alabProgramId": 63
  },
  "BEED": {
   "code": "BEED",
@@ -1643,7 +1722,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BEED",
+  "alabProgramId": 64
  },
  "BPE": {
   "code": "BPE",
@@ -1659,7 +1740,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BPE",
+  "alabProgramId": 53
  },
  "BSED-ENG-MAND": {
   "code": "BSED-ENG-MAND",
@@ -1675,7 +1758,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSED - ENGLISH",
+  "alabProgramId": 59
  },
  "BSED-FIL": {
   "code": "BSED-FIL",
@@ -1691,7 +1776,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSED-F",
+  "alabProgramId": 60
  },
  "BSED-MATH": {
   "code": "BSED-MATH",
@@ -1707,7 +1794,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSED-M",
+  "alabProgramId": 57
  },
  "BSED-SCI": {
   "code": "BSED-SCI",
@@ -1723,7 +1812,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSED-S",
+  "alabProgramId": 55
  },
  "BSED-SOCST": {
   "code": "BSED-SOCST",
@@ -1739,7 +1830,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSED-SS",
+  "alabProgramId": 61
  },
  "BSED-VE": {
   "code": "BSED-VE",
@@ -1755,7 +1848,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSED-VE",
+  "alabProgramId": 62
  },
  "BTE-HOMEEC": {
   "code": "BTE-HOMEEC",
@@ -1771,7 +1866,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BTLED_HE",
+  "alabProgramId": 46
  },
  "BTE-IA": {
   "code": "BTE-IA",
@@ -1787,7 +1884,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BTLED_IA",
+  "alabProgramId": 47
  },
  "BTE-ICT": {
   "code": "BTE-ICT",
@@ -1803,7 +1902,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BTLED_ICT",
+  "alabProgramId": 51
  },
  "BSBio": {
   "code": "BSBio",
@@ -1819,7 +1920,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSB",
+  "alabProgramId": 67
  },
  "BSEnvSci": {
   "code": "BSEnvSci",
@@ -1835,7 +1938,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSES",
+  "alabProgramId": 20
  },
  "BSFT": {
   "code": "BSFT",
@@ -1851,7 +1956,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSFT",
+  "alabProgramId": 98
  },
  "BSMath-STAT": {
   "code": "BSMath-STAT",
@@ -1867,7 +1974,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSM",
+  "alabProgramId": 11
  },
  "BSMath-BIZAPP": {
   "code": "BSMath-BIZAPP",
@@ -1883,7 +1992,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSM_BA",
+  "alabProgramId": 16
  },
  "BSMath-CS": {
   "code": "BSMath-CS",
@@ -1899,7 +2010,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSM-CS",
+  "alabProgramId": 12
  },
  "BSES-FC": {
   "code": "BSES-FC",
@@ -1915,7 +2028,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSESS-FSC",
+  "alabProgramId": 6
  },
  "BSES-FM": {
   "code": "BSES-FM",
@@ -1931,7 +2046,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSESS-FSM",
+  "alabProgramId": 13
  },
  "CertPE": {
   "code": "CertPE",
@@ -1947,7 +2064,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "CPE",
+  "alabProgramId": 379
  },
  "BPA": {
   "code": "BPA",
@@ -1963,7 +2082,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BPA",
+  "alabProgramId": 56
  },
  "BSPSY": {
   "code": "BSPSY",
@@ -1979,7 +2100,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSP",
+  "alabProgramId": 37
  },
  "BSSW": {
   "code": "BSSW",
@@ -1995,7 +2118,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "BSSW",
+  "alabProgramId": 96
  },
  "EdD": {
   "code": "EdD",
@@ -2011,7 +2136,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "ED.D",
+  "alabProgramId": 368
  },
  "PhD": {
   "code": "PhD",
@@ -2027,7 +2154,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "PH.D",
+  "alabProgramId": 369
  },
  "DPADM": {
   "code": "DPADM",
@@ -2043,7 +2172,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "DPA",
+  "alabProgramId": 370
  },
  "MBA": {
   "code": "MBA",
@@ -2059,7 +2190,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MBA",
+  "alabProgramId": 386
  },
  "MPE": {
   "code": "MPE",
@@ -2075,7 +2208,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MPE(GS)",
+  "alabProgramId": 447
  },
  "MPA": {
   "code": "MPA",
@@ -2091,7 +2226,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MPA",
+  "alabProgramId": 569
  },
  "MAEd": {
   "code": "MAEd",
@@ -2107,7 +2244,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MAED",
+  "alabProgramId": 371
  },
  "MOE": {
   "code": "MOE",
@@ -2123,7 +2262,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MEP (GS)",
+  "alabProgramId": 452
  },
  "MITM": {
   "code": "MITM",
@@ -2139,7 +2280,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MITM (GS)",
+  "alabProgramId": 448
  },
  "MIT": {
   "code": "MIT",
@@ -2155,7 +2298,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MIT",
+  "alabProgramId": 577
  },
  "MME": {
   "code": "MME",
@@ -2171,7 +2316,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MSMFGE (GS)",
+  "alabProgramId": 450
  },
  "MSCIVIL": {
   "code": "MSCIVIL",
@@ -2187,7 +2334,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MSCE (GS)",
+  "alabProgramId": 453
  },
  "MSCS": {
   "code": "MSCS",
@@ -2203,7 +2352,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MSCOE (GS)",
+  "alabProgramId": 454
  },
  "MSECE": {
   "code": "MSECE",
@@ -2219,7 +2370,9 @@
   "tracks": null,
   "defaultTrack": null,
   "majorCourses": [],
-  "requiredCodes": []
+  "requiredCodes": [],
+  "alabCode": "MSECE (GS)",
+  "alabProgramId": 455
  },
  "BC-BEED": {
   "code": "BC-BEED",

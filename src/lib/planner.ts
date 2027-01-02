@@ -3,6 +3,7 @@
 
 import type { ChecklistFix } from './fix.ts';
 import { UPLB_CATALOG } from './catalog.ts';
+import { UPLB_PROGRAMS } from './curriculum.ts';
 import { alabProgram, type CurriculumData } from './alab-curriculum.ts';
 import {
 	detectTrack,
@@ -167,7 +168,7 @@ export function modelFor(
 	const catalogKey = p.live ? JSON.stringify(p.catalog ?? {}) : '';
 	const key = `${code}:${track}:${specialization}:${catalogKey}:${JSON.stringify(fixes)}`;
 	if (!models.has(key)) {
-		const courses = applyFixes(plannerCourseList(p, track, p.catalog ?? UPLB_CATALOG, specialization), fixes);
+		const courses = applyFixes(plannerCourseList(p, track, p.catalog ?? (UPLB_PROGRAMS[p.code] ? UPLB_CATALOG : {}), specialization), fixes);
 		models.set(key, {
 			code,
 			program: p,

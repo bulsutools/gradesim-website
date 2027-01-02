@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { app } from '#lib/app.svelte.ts';
-	import { UPLB_CATALOG } from '#lib/catalog.ts';
 	import { detectTrack, getProgramDataQuality } from '#lib/curriculum.ts';
 	import { HONORS } from '#lib/grades.ts';
 	import { modelFor, planTrack, unitsText } from '#lib/planner.ts';
@@ -194,7 +193,7 @@
 							</p>
 							<dl>
 								{#each pool.courses as code (code)}
-									{@const entry = UPLB_CATALOG[code] ?? specRows.get(code)}
+									{@const entry = app.program.catalog?.[code] ?? specRows.get(code)}
 									<div>
 										<dt>{code} <span class="muted">{entry?.title?.replace(/\.$/, '') ?? ''}</span></dt>
 										<dd>{passedCodes.has(code) ? 'Passed' : `${entry?.units ?? 3} units`}</dd>

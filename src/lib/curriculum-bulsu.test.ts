@@ -95,6 +95,25 @@ test('catalog covers the full BulSU source list', () => {
 	expect(BULSU_PROGRAMS['SRC-BSPSY']?.college).toBe('SRC');
 });
 
+test('main-campus programs map to ALAB SMS program codes from the HAR catalog', () => {
+	const mapped = entries.filter((p) => p.alabCode);
+	expect(mapped).toHaveLength(76);
+	for (const p of mapped) expect(p.alabProgramId, p.code).toBeGreaterThan(0);
+	expect(BULSU_PROGRAMS.BSCpE).toMatchObject({
+		alabCode: 'BSCPE',
+		alabProgramId: 44,
+		curriculumCode: 'BSCpE (Revised 2024)'
+	});
+	expect(
+		entries
+			.filter((p) => (p.campus ?? 'main') === 'main' && !p.alabCode)
+			.map((p) => p.code)
+			.sort()
+	).toEqual(['BIT-ELEC', 'BSBA-ECO', 'BSBA-FM']);
+	// External campuses were not in the campus_id=1 HAR capture yet.
+	expect(entries.filter((p) => p.campus && p.campus !== 'main' && p.alabCode)).toHaveLength(0);
+});
+
 test('static program-courses index stays in sync with the catalog', () => {
 	const index = JSON.parse(readFileSync('static/program-courses.json', 'utf8')) as Record<
 		string,
