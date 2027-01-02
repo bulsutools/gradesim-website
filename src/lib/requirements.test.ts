@@ -14,6 +14,8 @@ test('grade results', () => {
 	expect(gradeResult('P')).toBe('passed');
 	expect(gradeResult('5.00')).toBe('failed');
 	expect(gradeResult('INC')).toBe('other');
+	expect(gradeResult('FDA')).toBe('failed');
+	expect(gradeResult('UD')).toBe('failed');
 	expect(gradeResult('4.00')).toBe('other');
 	expect(gradeResult(null)).toBe('nograde');
 });

@@ -125,6 +125,7 @@ test('honors: Latin honors only, none with zero graded units', () => {
 	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', '2.25')])).toBeNull();
 	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', 'FDA')])).toBeNull();
 	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', 'INC')])).toBeNull();
+	expect(honorFor(1.2, 30, [row('MMW 101', '1.00'), row('CPE 101', 'UD')])).toBeNull();
 });
 
 test('BulSU scholar lists need 15 units, no failing/INC and no grade lower than 2.00', () => {
@@ -140,6 +141,7 @@ test('BulSU scholar lists need 15 units, no failing/INC and no grade lower than 
 	const term = [row('CMSC 12', '1.00'), row('CMSC 21', '1.00'), row('CMSC 22', '1.00'), row('MATH 27', '1.00'), row('ECON 11', '1.00')];
 	expect(scholarFor(groupGWA(term), term)).toBe("President's List");
 	expect(scholarFor(groupGWA([...term, row('STS 1', '2.25')]), [...term, row('STS 1', '2.25')])).toBeNull();
+	expect(scholarFor(groupGWA([...term, row('STS 1', 'UD')]), [...term, row('STS 1', 'UD')])).toBeNull();
 	expect(groupGWA([...term, row('STS 1', 'INC')]).hasFailOrInc).toBe(true);
 	expect(groupGWA([...term, row('ARTS 1', '4.00')]).hasFailOrInc).toBe(true);
 });
@@ -204,10 +206,12 @@ test('scholastic standing follows BulSU Academic Delinquency (failing-subject co
 	expect(standingFor(sem('1251', 1))?.level).toBe('warning');
 	expect(standingFor(sem('1251', 2))?.level).toBe('restricted');
 	expect(standingFor(sem('1251', 3, 8))?.level).toBe('probation');
+	expect(standingFor(sem('1251', 2, 4))?.level).toBe('dropped');
 	expect(standingFor(sem('1251', 3, 5))?.level).toBe('dropped');
 	expect(standingFor(sem('1251', 4, 5))?.level).toBe('barred');
 	expect(standingFor(sem('1251', 5, 5))?.level).toBe('barred');
 	expect(standingFor([...sem('1242', 3, 8), ...sem('1251', 2, 5)])?.level).toBe('dropped');
+	expect(standingFor([...sem('1242', 3, 8), ...sem('1251', 2, 5)])?.reason).toBe('probation-escalation');
 	expect(standingFor([...sem('1242', 3, 8), ...sem('1251', 3, 5)])?.level).toBe('barred');
 	// midyear is ignored; 4.00 and INC are unresolved; DRP counts as dropped; FDA/UD count as failed
 	const mixed = [
@@ -218,7 +222,10 @@ test('scholastic standing follows BulSU Academic Delinquency (failing-subject co
 		c('1253', 'M 1', 3, '5.00'),
 		c('1253', 'M 2', 3, '5.00')
 	];
-	expect(standingFor(mixed)?.level).toBe('warning');
+	expect(standingFor(mixed)).toBeNull();
+	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'DRP'), c('1251', 'A 2', 3, 'DRP')])?.level).toBe('restricted');
+	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'DRP'), c('1251', 'A 2', 3, '5.00')])?.level).toBe('restricted');
+	expect(standingFor([...sem('1242', 3, 8), ...sem('1251', 0), c('1251', 'A 1', 3, 'DRP'), c('1251', 'A 2', 3, 'DRP')])?.level).toBe('dropped');
 	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'FDA')])?.level).toBe('warning');
 	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'UD')])?.level).toBe('warning');
 });

@@ -187,17 +187,42 @@ test('newer grades from the extension load on the next visit', async ({ page }) 
 test('the phone bookmark opens GradeSim with the ALAB SMS grades in the link', async ({ page }) => {
 	const { BOOKMARKLET } = await import('../src/lib/bookmarklet.ts');
 	const amis = JSON.parse(backup.toString()).gradesData;
+	type AmisValue = { id: string | number; grade: string; unit_taken: string; section?: string; status?: string; include_in_gwa?: boolean; is_nstp?: boolean; course: { course_code: string; title: string } };
+	const terms = Object.entries(amis.student_grades as Record<string, { values: AmisValue[] }>).map(([key, t]) => {
+		const match = key.match(/^1(\d\d)([123])$/);
+		const year = match ? 2000 + Number(match[1]) : 2023;
+		const n = match ? Number(match[2]) : 1;
+		return {
+			term: {
+				academic_year: `${year}-${year + 1}`,
+				term: n === 1 ? '1st Semester' : n === 2 ? '2nd Semester' : 'Midyear',
+				term_number: n
+			},
+			records: t.values.map((v) => ({
+				subject: { code: v.course.course_code, title: v.course.title, units: Number(v.unit_taken) },
+				section: v.section ? { name: v.section } : null,
+				grade_code: v.grade,
+				status: v.status ?? '',
+				include_in_gwa: v.include_in_gwa !== false,
+				is_nstp: !!v.is_nstp,
+				class_enrollment_id: v.id
+			}))
+		};
+	});
 	await page.route('https://alabsms.bulsu.edu.ph/**', (r) => r.fulfill({ contentType: 'text/html', body: '<p>ALAB SMS</p>' }));
 	const cors = {
 		'access-control-allow-origin': 'https://alabsms.bulsu.edu.ph',
 		'access-control-allow-credentials': 'true',
-		'access-control-allow-headers': 'authorization,x-session-id'
+		'access-control-allow-headers': 'authorization,content-type'
 	};
-	await page.route('https://alabsms-server.bulsu.edu.ph/**', (r) =>
-		r.request().method() === 'OPTIONS' ? r.fulfill({ status: 204, headers: cors }) : r.fulfill({ json: amis, headers: cors })
-	);
+	await page.route('https://alabsms-server.bulsu.edu.ph/**', (r) => {
+		const req = r.request();
+		if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+		if (req.url().endsWith('/auth/refresh')) return r.fulfill({ json: { accessToken: 'test-token' }, headers: cors });
+		if (req.url().includes('/students/me/grades')) return r.fulfill({ json: { data: { terms } }, headers: cors });
+		return r.fulfill({ status: 404, headers: cors });
+	});
 	await page.goto('https://alabsms.bulsu.edu.ph/');
-	await page.evaluate(() => localStorage.setItem('auth._token.local', 'Bearer test'));
 	page.once('dialog', (d) => d.dismiss());
 	await page.route('https://gradesim.bulsu.tools/**', (r) => r.fulfill({ contentType: 'text/html', body: '<p>GradeSim</p>' }));
 	await Promise.all([page.waitForURL(/gradesim\.bulsu\.tools\/#d=/), page.evaluate(decodeURIComponent(BOOKMARKLET.slice('javascript:'.length)))]);

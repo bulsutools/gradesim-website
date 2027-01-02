@@ -226,7 +226,7 @@ export function groupGWA(courses: Course[], excludedIds: Set<string> = new Set()
 	courses.forEach((c) => {
 		if (excludedIds.has(c.id)) return;
 		const g = numericGrade(c.grade);
-		if (c.grade === 'INC' || (g != null && g > 3)) hasFailOrInc = true;
+		if (c.grade === 'INC' || c.grade === 'UD' || (g != null && g > 3)) hasFailOrInc = true;
 		if (g != null && g > 2) hasGradeAboveTwo = true;
 		if (isPrefixExcluded(c.code)) return;
 		if (g == null || !c.units) return;
@@ -274,7 +274,7 @@ export const HONORS = [
 export function hasGradeBelowHonorFloor(courses: Course[]): boolean {
 	return courses.some((c) => {
 		const g = numericGrade(c.grade);
-		return c.grade === 'INC' || (g != null && g > 2);
+		return c.grade === 'INC' || c.grade === 'UD' || (g != null && g > 2);
 	});
 }
 
@@ -331,14 +331,40 @@ export function standingFor(courses: Course[]) {
 	const share = last.failed / last.total;
 	const droppedOrFailed = last.failed + last.dropped;
 	let level: 'warning' | 'restricted' | 'probation' | 'dropped' | 'barred' | null = null;
-	if (last.failed >= 1 || droppedOrFailed >= 1) {
-		if (last.failed > 0 && share > 0.75) level = 'barred';
-		else if (prevProbation && last.failed >= 2) level = share >= 0.5 ? 'barred' : 'dropped';
-		else if (last.failed >= 3) level = share >= 0.5 ? 'dropped' : 'probation';
-		else if (droppedOrFailed >= 2) level = 'restricted';
-		else level = 'warning';
+	let reason:
+		| 'single-fail'
+		| 'two-dropped-failed'
+		| 'probation'
+		| 'share-50-75'
+		| 'share-over-75'
+		| 'probation-escalation'
+		| 'probation-barred'
+		| null = null;
+	if (last.failed > 0 && share > 0.75) {
+		level = 'barred';
+		reason = 'share-over-75';
+	} else if (prevProbation && droppedOrFailed >= 2) {
+		if (share >= 0.5) {
+			level = 'barred';
+			reason = 'probation-barred';
+		} else {
+			level = 'dropped';
+			reason = 'probation-escalation';
+		}
+	} else if (last.failed >= 2 && share >= 0.5) {
+		level = 'dropped';
+		reason = 'share-50-75';
+	} else if (last.failed >= 3) {
+		level = 'probation';
+		reason = 'probation';
+	} else if (droppedOrFailed >= 2) {
+		level = 'restricted';
+		reason = 'two-dropped-failed';
+	} else if (last.failed >= 1) {
+		level = 'warning';
+		reason = 'single-fail';
 	}
-	return level ? { ...last, low: last.failed, units: last.total, level } : null;
+	return level ? { ...last, low: last.failed, units: last.total, level, reason } : null;
 }
 
 /** BulSU Gold Gear lists for one term: President's List 1.00-1.20, Dean's List 1.21-1.75.

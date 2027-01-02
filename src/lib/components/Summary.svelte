@@ -26,12 +26,14 @@
 	const unitsShort = $derived(app.program.totalUnitsRequired ? honors.passedUnits < 0.75 * app.program.totalUnitsRequired : false);
 	const light = $derived(honor ? lightSems(app.courses) : []);
 	const standing = $derived(standingFor(app.courses));
-	const STANDING = {
-		warning: 'A failing grade in one subject means a warning from your Dean (BulSU Student Handbook, Academic Delinquency).',
-		restricted: 'Two dropped or failing subjects mean you cannot enroll the requisite subjects next sem.',
+	const STANDING: Record<string, string> = {
+		'single-fail': 'A failing grade in one subject means a warning from your Dean (BulSU Student Handbook, Academic Delinquency).',
+		'two-dropped-failed': 'Two dropped or failing subjects mean you cannot enroll the requisite subjects next sem.',
 		probation: 'Three or more failing subjects (under 50% of your load) puts you on probation next sem with a reduced load.',
-		dropped: 'Failing 50-75% of your subjects means you may be asked to shift to another course.',
-		barred: 'Failing more than 75% of your subjects (or 50%+ while on probation) means you may be disqualified from continuing.'
+		'share-50-75': 'Failing 50-75% of your subjects means you may be asked to shift to another course.',
+		'share-over-75': 'Failing more than 75% of your subjects means you may be disqualified from continuing.',
+		'probation-escalation': 'On probation, two dropped or failing subjects mean you may be dropped from your course.',
+		'probation-barred': 'On probation, failing 50% or more of your subjects means you may be disqualified from continuing.'
 	};
 </script>
 
@@ -45,7 +47,7 @@
 	</p>
 	{#if standing}
 		<p class="sub" data-testid="standing">
-			{standing.failed} of {standing.total} courses in {standing.label} failed. {STANDING[standing.level]}
+			{standing.failed} failed, {standing.dropped} dropped of {standing.total} courses in {standing.label}. {standing.reason ? STANDING[standing.reason] : ''}
 		</p>
 	{/if}
 	{#if lowGrade}

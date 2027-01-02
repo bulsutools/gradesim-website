@@ -99,7 +99,7 @@ function refHonor(gwa: number) {
 }
 
 function hasLowGrade(courses: Course[]) {
-	return courses.some((c) => c.grade === 'INC' || c.grade === 'FDA' || (Number(c.grade) > 2 && Number(c.grade) <= 5));
+	return courses.some((c) => c.grade === 'INC' || c.grade === 'UD' || c.grade === 'FDA' || (Number(c.grade) > 2 && Number(c.grade) <= 5));
 }
 
 function refLightSems(rows: Row[]) {

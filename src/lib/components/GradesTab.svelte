@@ -99,8 +99,9 @@
 	{#each groups as g, i (g.key)}
 		{@const group = groupGWA(g.courses, app.excluded)}
 		{@const gwa = group.gwa}
-		{@const termCourses = app.courses.filter((c) => c.termKey === g.key)}
-		{@const scholar = holds.has(g.key) ? null : scholarFor(group, termCourses)}
+		{@const termKeys = new Set(g.courses.map((c) => c.termKey))}
+		{@const termCourses = app.courses.filter((c) => termKeys.has(c.termKey))}
+		{@const scholar = [...termKeys].some((k) => holds.has(k)) ? null : scholarFor(group, termCourses)}
 		<details class="group" open={editing || i === 0} aria-label={g.label} role="region">
 			<summary>
 				<Icon name="chevron" size={16} />

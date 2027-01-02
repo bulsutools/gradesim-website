@@ -3,11 +3,17 @@
 const code = `(async () => {
 	if (location.hostname !== 'alabsms.bulsu.edu.ph') return alert('Open ALAB SMS, log in, then tap this bookmark there.');
 	const API = 'https://alabsms-server.bulsu.edu.ph/api/v1';
-	const tokenRes = await fetch(API + '/auth/refresh', {
-		method: 'POST', credentials: 'include',
-		headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: '{}'
-	}).catch(() => null);
-	const token = tokenRes && tokenRes.ok ? ((await tokenRes.json()).accessToken || null) : null;
+	let token = null;
+	try {
+		const tokenRes = await fetch(API + '/auth/refresh', {
+			method: 'POST', credentials: 'include',
+			headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: '{}'
+		});
+		if (tokenRes && tokenRes.ok) {
+			const body = await tokenRes.json().catch(() => null);
+			if (body && typeof body === 'object' && typeof body.accessToken === 'string' && body.accessToken) token = body.accessToken;
+		}
+	} catch (e) {}
 	if (!token) return alert('Log in to ALAB SMS first, then tap this bookmark again.');
 	const res = await fetch(API + '/students/me/grades', {
 		credentials: 'include',
