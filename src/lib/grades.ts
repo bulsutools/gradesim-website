@@ -228,6 +228,7 @@ export function groupGWA(courses: Course[], excludedIds: Set<string> = new Set()
 		const g = numericGrade(c.grade);
 		if (c.grade === 'INC' || c.grade === 'UD' || (g != null && g > 3)) hasFailOrInc = true;
 		if (g != null && g > 2) hasGradeAboveTwo = true;
+		if (c.includeInGwa === false) return;
 		if (isPrefixExcluded(c.code)) return;
 		if (g == null || !c.units) return;
 		weighted += g * c.units;
@@ -307,23 +308,31 @@ export function lightSems(courses: Course[]) {
  * disqualified. Midyears and 4.00 still open for removal are left out.
  */
 export function standingFor(courses: Course[]) {
-	const sems = new Map<string, { label: string; abs: number; total: number; failed: number; dropped: number }>();
+	const sems = new Map<
+		string,
+		{ label: string; abs: number; total: number; failed: number; dropped: number; hasFinal: boolean }
+	>();
 	courses.forEach((c) => {
 		const abs = termKeyToAbs(c.termKey);
+		if (abs == null || abs % 3 === 2) return;
 		const raw = gradeText(c.grade);
-		if (abs == null || abs % 3 === 2 || !raw || raw === 'INC') return;
 		const g = numericGrade(c.grade);
-		if (g === 4) return; // still open for removal; not a final grade
 		const isDropped = raw === 'DRP' || raw === 'D';
-		const isFailed = raw === 'FDA' || raw === 'UD' || (g != null && g > 3);
-		if (!isDropped && !isFailed && g == null) return;
-		const sem = sems.get(c.termKey) ?? { label: c.termLabel, abs, total: 0, failed: 0, dropped: 0 };
+		const isFailed = raw === 'FDA' || raw === 'UD' || (g != null && g > 3 && g !== 4);
+		const isPassingNumeric = g != null && g <= 3;
+		const isPassingNonNumeric = raw === 'S' || raw === 'P';
+		const hasFinal = isFailed || isDropped || isPassingNumeric || isPassingNonNumeric;
+		const sem =
+			sems.get(c.termKey) ?? { label: c.termLabel, abs, total: 0, failed: 0, dropped: 0, hasFinal: false };
 		sem.total += 1;
 		if (isDropped) sem.dropped += 1;
 		else if (isFailed) sem.failed += 1;
+		if (hasFinal) sem.hasFinal = true;
 		sems.set(c.termKey, sem);
 	});
-	const ordered = [...sems.values()].filter((s) => s.total > 0).sort((a, b) => a.abs - b.abs);
+	const ordered = [...sems.values()]
+		.filter((s) => s.total > 0 && s.hasFinal)
+		.sort((a, b) => a.abs - b.abs);
 	const last = ordered.at(-1);
 	if (!last) return null;
 	const prev = ordered.at(-2);
@@ -381,7 +390,7 @@ export type GradeTone = 'excellent' | 'good' | 'passing' | 'failed' | 'satisfact
 
 export function gradeTone(grade: string): GradeTone {
 	if (grade === 'S' || grade === 'P') return 'satisfactory';
-	if (grade === 'U' || grade === 'F' || grade === 'FDA') return 'failed';
+	if (grade === 'U' || grade === 'F' || grade === 'FDA' || grade === 'UD') return 'failed';
 	const n = numericGrade(grade);
 	if (n == null) return 'other';
 	if (n <= 1.5) return 'excellent';

@@ -228,4 +228,9 @@ test('scholastic standing follows BulSU Academic Delinquency (failing-subject co
 	expect(standingFor([...sem('1242', 3, 8), ...sem('1251', 0), c('1251', 'A 1', 3, 'DRP'), c('1251', 'A 2', 3, 'DRP')])?.level).toBe('dropped');
 	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'FDA')])?.level).toBe('warning');
 	expect(standingFor([...sem('1251', 0), c('1251', 'A 1', 3, 'UD')])?.level).toBe('warning');
+	expect(standingFor([...sem('1251', 1), c('1251', 'U 1', 3, ''), c('1251', 'U 2', 3, ''), c('1251', 'U 3', 3, '')])?.level).toBe('warning');
+	expect(standingFor([...sem('1251', 1), c('1251', 'I 1', 3, 'INC'), c('1251', 'I 2', 3, 'INC'), c('1251', 'I 3', 3, 'INC'), c('1251', 'I 4', 3, 'INC')])?.level).toBe('warning');
+	expect(standingFor([...sem('1251', 2, 4), c('1251', 'I 1', 3, 'INC'), c('1251', 'I 2', 3, 'INC'), c('1251', 'I 3', 3, 'INC')])?.level).toBe('restricted');
+	expect(standingFor([...sem('1251', 2, 4), c('1251', 'PE 10', 2, 'P'), c('1251', 'NSTP 10', 2, 'P')])?.level).toBe('restricted');
+	expect(gradeTone('UD')).toBe('failed');
 });
